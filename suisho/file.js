@@ -7,6 +7,12 @@ const path = require('path');
 const fs = require('fs');
 const randomId = require('random-id');
 const axios = require('axios');
+const {
+  screenshotV1,
+  screenshotV2,
+  screenshotV3
+} = require('getscreenshot.js');
+
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
 var randomIdlen = 30;
@@ -183,7 +189,34 @@ async function sendmiaq(roomId, imageUrl, name, message, acid) {
 }
 
 //サイトのスクリーンショットを取得
+async function sendsiteshotFile(roomId, url, filename) {
+  try {
+    const outputDir = path.join(__dirname, '..', 'image');
+    if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+    }
 
+    const localFilePath = path.join(outputDir, `${roomId}-${filename}.png`);
+
+    const screenshotBuffer = await screenshotV1(url);
+    fs.writeFileSync(localFilePath, screenshotBuffer);
+
+    const formData = new FormData();
+    formData.append('file', fs.createReadStream(localFilePath));
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+
+    fs.unlinkSync(localFilePath);
+  } catch (error) {
+    console.error('ファイル送信でエラーが発生しました');
+  }
+}
 
 module.exports = {
     sendFile,
