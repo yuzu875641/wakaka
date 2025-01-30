@@ -7,7 +7,11 @@ const path = require('path');
 const fs = require('fs');
 const randomId = require('random-id');
 const axios = require('axios');
-const { chromium } = require('playwright-core');
+const {
+  screenshotV1,
+  screenshotV2,
+  screenshotV3
+} = require('getscreenshot.js');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
@@ -198,8 +202,8 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
 
     const screenshotBuffer = await screenshotV2(url, {
-      fullPage: true,
-      quality: 100,
+       fullPage: true,
+       quality: 100,
     });
     fs.writeFileSync(localFilePath, screenshotBuffer);
 
@@ -219,15 +223,6 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました', error);
   }
-}
-
-async function screenshotV2(url, options) {
-  const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.goto(url, { timeout: 60000 });
-  const screenshotBuffer = await page.screenshot();
-  await browser.close();
-  return screenshotBuffer;
 }
 
 module.exports = {
