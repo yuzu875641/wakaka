@@ -67,8 +67,6 @@ async function mentionWebhook(req, res) {
                 `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n存在しないコマンドです`,
                 roomId
             );
-        } else {
-            await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nこんにちはー。`, roomId);
         }
 
         res.sendStatus(200);
