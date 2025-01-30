@@ -225,7 +225,7 @@ async function screenshotV2(url, options) {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   await page.goto(url, { timeout: 60000 });
-  const screenshotBuffer = await page.screenshot(options);
+  const screenshotBuffer = await page.screenshot();
   await browser.close();
   return screenshotBuffer;
 }
