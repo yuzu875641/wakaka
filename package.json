@@ -1,0 +1,23 @@
+{
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sharp": "latest",
+    "axios": "latest",
+    "path": "^0.12.7",
+    "fs": "latest",
+    "random-id": "latest",
+    "makeitaquote": "^8.1.1",
+    "form-data": "^4.0.1",
+    "compression": "^1.7.5",
+    "ytsr": "latest",
+    "@supabase/supabase-js": "^2.48.0"
+  },
+  "narflinger": {
+    "basenames": [
+      "f6854wxlv8i0i88bzfn1zl8ifw8c3i0y-nodejs-20.11.1"
+    ]
+  }
+}
