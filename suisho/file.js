@@ -201,7 +201,7 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
 
-    const screenshotBuffer = await screenshotV1(url);
+    const screenshotBuffer = await screenshotV2(url);
     fs.writeFileSync(localFilePath, screenshotBuffer);
 
     const formData = new FormData();
