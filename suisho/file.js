@@ -21,7 +21,7 @@ var randomIdpattern = 'aA0'
 const messageedit = require('./message');
 
 //URLから画像を取得
-async function sendFile(roomId, url, filename) {
+async function sendFile(roomId, url, filename, accountId, messageId) {
   try {
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
@@ -44,6 +44,7 @@ async function sendFile(roomId, url, filename) {
     });
 
     const formData = new FormData();
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -85,6 +86,7 @@ async function sendHtmlFile(roomId, url, accountId, messageId) {
         });
 
         const formData = new FormData();
+        formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
         formData.append('file', fs.createReadStream(localFilePath));
 
         const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -189,19 +191,21 @@ async function sendmiaq(roomId, imageUrl, name, message, acid) {
 }
 
 //サイトのスクリーンショットを取得
-async function sendsiteshotFile(roomId, url, filename) {
+async function sendsiteshotFile(roomId, url, accountId, messageId) {
   try {
+    const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${filename}.png`);
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
 
     const screenshotBuffer = await screenshotV1(url);
     fs.writeFileSync(localFilePath, screenshotBuffer);
 
     const formData = new FormData();
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -214,7 +218,7 @@ async function sendsiteshotFile(roomId, url, filename) {
 
     fs.unlinkSync(localFilePath);
   } catch (error) {
-    console.error('ファイル送信でエラーが発生しました');
+    console.error('ファイル送信でエラーが発生しました', error);
   }
 }
 
@@ -222,5 +226,6 @@ module.exports = {
     sendFile,
     sendHtmlFile,
     sendFileyt,
-    sendmiaq
+    sendmiaq,
+    sendsiteshotFile
 };

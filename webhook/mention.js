@@ -27,7 +27,8 @@ const commands = {
   "roominfo": CWinfoplay.Roominfo,
   "roominfos": CWinfoplay.Roominfos,
   "roomicon": CWinfoplay.Roomicon,
-  "htmlget": jouchowakame.htmlget
+  "htmlget": jouchowakame.htmlget,
+  "shotget": jouchowakame.shotget
 };
 
 //コマンド

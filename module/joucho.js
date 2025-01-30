@@ -10,6 +10,13 @@ async function htmlget(body, message, messageId, roomId, accountId) {
   return;
 }
 
+//スクリーンショット
+async function shotget(body, message, messageId, roomId, accountId) {
+    await filetocw.sendsiteshotFile(roomId, message, accountId, messageId)
+  return;
+}
+
 module.exports = {
     htmlget,
+    shotget,
 };

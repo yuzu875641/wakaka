@@ -44,7 +44,7 @@ async function Membericon(body, message, messageId, roomId, accountId) {
     
     const membericon = `${memberinfos.avatar_image_url.replace(/rsz\./g, '')}`;
     
-    await filetocw.sendFile(roomId, membericon, `${memberinfos.name}`);
+    await filetocw.sendFile(roomId, membericon, `${memberinfos.name}`, accountId, messageId);
   } catch (error) {
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラー。あらら`, roomId);
   }
@@ -88,7 +88,7 @@ async function Roomicon(body, message, messageId, roomId, accountId) {
     
     const membericon = `${roominfos.icon_path.replace(/rsz\./g, '')}`;
     
-    await filetocw.sendFile(roomId, membericon, `${roominfos.name}`);
+    await filetocw.sendFile(roomId, membericon, `${roominfos.name}`, accountId, messageId);
   } catch (error) {
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラー。あらら`, roomId);
   }
