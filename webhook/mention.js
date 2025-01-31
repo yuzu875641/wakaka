@@ -20,7 +20,6 @@ const commands = {
   "ai": wakameAI.generateGemini,
   "miaq": wakamemiaq,
   "おみくじ": omikuji.omikuji,
-  "dice": omikuji.saikoro,
   "アカウントくじ": omikuji.userkuji,
   "ランダムユーザー": CWinfoplay.RandomMember,
   "memberinfos": CWinfoplay.Memberinfos,
