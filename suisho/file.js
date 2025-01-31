@@ -13,7 +13,6 @@ const {
   screenshotV2,
   screenshotV3
 } = require('getscreenshot.js');
-const PollinationsImageGenerator = require('pollinations-image-generator');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
