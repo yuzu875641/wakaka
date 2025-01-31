@@ -4,6 +4,7 @@
 
 const FormData = require('form-data');
 const path = require('path');
+const sharp = require('sharp');
 const fs = require('fs');
 const randomId = require('random-id');
 const axios = require('axios');
@@ -227,7 +228,7 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
 }
 
 //画像生成
-async function generateAndSendImageToChatwork(roomId, promot, accountId, messageId) {
+async function generateImageAI(roomId, prompt, accountId, messageId) {
   const generator = new PollinationsImageGenerator();
   const outputDir = path.join(__dirname, 'image');
 
@@ -238,12 +239,15 @@ async function generateAndSendImageToChatwork(roomId, promot, accountId, message
     nologo: true,
     private: false,
     width: 768,
-    height: 1024,
+    height: 1100,
     enhance: true
   };
 
   try {
     const imageBuffer = await generator.generateImage(params);
+    const resizedimageBuffer = await sharp(imageBuffer)
+        .resize(768, 1024)
+        .toBuffer();
 
     if (!fs.existsSync(outputDir)) {
       await fs.mkdir(outputDir, { recursive: true });
@@ -275,5 +279,6 @@ module.exports = {
     sendHtmlFile,
     sendFileyt,
     sendmiaq,
-    sendsiteshotFile
+    sendsiteshotFile,
+    generateImageAI
 };
