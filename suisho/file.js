@@ -193,42 +193,34 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
   const fileId = `${Date.now()}`;
   const localFilePath = path.join(outputDir, `${fileId}.png`);
 
-  // WhoisXML APIのエンドポイントとパラメータ
   const screenshotApiUrl = `https://website-screenshot.whoisxmlapi.com/api/v1?apiKey=${apiKey}&url=${encodeURIComponent(url)}&type=png&quality=99&fullPage=true&retina=true`;
 
   try {
-    // スクリーンショットを取得
     const response = await axios.get(screenshotApiUrl, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
 
-    // 保存先ディレクトリが存在しない場合は作成
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    // ローカルに画像を保存
     fs.writeFileSync(localFilePath, imageBuffer);
 
-    // Chatworkに送信するためのFormDataを作成
     const formData = new FormData();
     formData.append(
       'message',
-      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n以下のURLのスクリーンショットを送信します: ${url}`
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`
     );
     formData.append('file', fs.createReadStream(localFilePath));
 
-    // Chatwork APIのエンドポイント
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
     const headers = {
       ...formData.getHeaders(),
       'x-chatworktoken': CHATWORK_API_TOKEN,
     };
 
-    // Chatworkに画像をアップロード
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
     console.log('スクリーンショットがChatworkに送信されました:', uploadResponse.data);
 
-    // ローカルファイルを削除
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('エラーが発生しました:', error.message);
@@ -244,7 +236,7 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
   const params = {
     prompt: prompt,
     model: 'flux',
-    seed: 800001,
+    seed: 338,
     nologo: true,
     private: false,
     width: 768,

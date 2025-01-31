@@ -6,3 +6,6 @@
   if (randomValue < 0.5) {
     await wakameAI.chatwithAI(roomId);
   }
+
+
+800001
