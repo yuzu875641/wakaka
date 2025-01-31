@@ -12,6 +12,7 @@ const {
   screenshotV2,
   screenshotV3
 } = require('getscreenshot.js');
+const PollinationsImageGenerator = require('pollinations-image-generator');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
@@ -222,6 +223,50 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました', error);
+  }
+}
+
+//画像生成
+async function generateAndSendImageToChatwork(roomId, promot, accountId, messageId) {
+  const generator = new PollinationsImageGenerator();
+  const outputDir = path.join(__dirname, 'image');
+
+  const params = {
+    prompt: prompt,
+    model: 'flux',
+    seed: 1736955450,
+    nologo: true,
+    private: false,
+    width: 350,
+    height: 195,
+    enhance: true
+  };
+
+  try {
+    const imageBuffer = await generator.generateImage(params);
+
+    if (!fs.existsSync(outputDir)) {
+      await fs.mkdir(outputDir, { recursive: true });
+    }
+    const localFilePath = path.join(outputDir, `generated-image.jpg`);
+    await fs.writeFile(localFilePath, imageBuffer);
+
+    const formData = new FormData();
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append('file', fs.createReadStream(localFilePath));
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+    console.log('画像がChatworkに送信されました:', uploadResponse.data);
+
+    await fs.unlink(localFilePath);
+  } catch (error) {
+    console.error('エラーが発生しました:', error.message);
   }
 }
 
