@@ -60,6 +60,7 @@ async function sendFile(roomId, url, filename, accountId, messageId) {
 //html取得して送信
 async function sendHtmlFile(roomId, url, accountId, messageId) {
     try {
+        console.log(url);
         const fileId = randomId(randomIdlen, randomIdpattern);
         const outputDir = path.join(__dirname, '..', 'image');
         if (!fs.existsSync(outputDir)) {
@@ -69,12 +70,8 @@ async function sendHtmlFile(roomId, url, accountId, messageId) {
         const localFilePath = path.join(outputDir, `${roomId}-${fileId}.html`);
 
         const writer = fs.createWriteStream(localFilePath);
-        const response = await axios({
-            method: 'get',
-            url: url,
-            responseType: 'stream',
-        });
-        response.data.pipe(writer);
+        const response = await axios.get(url);
+        await response.data.pipe(writer);
 
         await new Promise((resolve, reject) => {
             writer.on('finish', resolve);
@@ -95,6 +92,7 @@ async function sendHtmlFile(roomId, url, accountId, messageId) {
 
         fs.unlinkSync(localFilePath);
     } catch (error) {
+      console.log(error);
       await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nそのサイトへのアクセスが拒否されました。`, roomId);
     }
 }
