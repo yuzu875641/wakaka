@@ -291,8 +291,46 @@ async function randomTitle(url) {
   }
 }
 
+async function saikoro(body, message, messageId, roomId, accountId) {
+  const saikoro = [...message.matchAll(/\d+(?=d)/g)].map((saikoro) => saikoro[0]);
+  const men = [...message.matchAll(/(?<=d)\d+/g)].map((men) => men[0]);
+  const number = [];
+  for (let s = 0; s < saikoro; s++) {
+    number.push(Math.floor(Math.random() * men) + 1);
+  }
+  const sum = number.reduce((accumulator, currentValue) => {
+    return accumulator + currentValue;
+  }, 0);
+  if (saikoro == 1) {
+    if (men > 0 && saikoro > 0) {
+      messageedit.sendchatwork(
+        `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}] さん\n${number}`,
+        roomId
+      );
+    } else {
+      messageedit.sendchatwork(
+        `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}] さん\nダイスの数と面の数を指定してください`,
+        roomId
+      );
+    }
+  } else if (men > 0 && saikoro > 0) {
+    messageedit.sendchatwork(
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}] さん\n${number} ${
+        "合計値" + sum
+      }`,
+      roomId
+    );
+  } else {
+    messageedit.sendchatwork(
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}] さん\nダイスの数と面の数を指定してください`,
+      roomId
+    );
+  }
+}
+
 module.exports = {
     omikuji,
     userkuji,
-    randomTitle
+    randomTitle,
+    saikoro
 };

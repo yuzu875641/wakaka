@@ -233,7 +233,7 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
 
   const params = {
     prompt: prompt,
-    model: 'flux-anime',
+    model: 'flux',
     seed: 800001,
     nologo: true,
     private: false,
