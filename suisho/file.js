@@ -8,11 +8,6 @@ const sharp = require('sharp');
 const fs = require('fs');
 const randomId = require('random-id');
 const axios = require('axios');
-const {
-  screenshotV1,
-  screenshotV2,
-  screenshotV3
-} = require('getscreenshot.js');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
@@ -193,36 +188,51 @@ async function sendmiaq(roomId, imageUrl, name, message, acid) {
 
 //サイトのスクリーンショットを取得
 async function sendsiteshotFile(roomId, url, accountId, messageId) {
+  const apiKey = 'process.env.whoisxml_API_TOKEN';
+  const outputDir = path.join(__dirname, 'screenshots');
+  const fileId = `${Date.now()}`;
+  const localFilePath = path.join(outputDir, `${fileId}.png`);
+
+  // WhoisXML APIのエンドポイントとパラメータ
+  const screenshotApiUrl = `https://website-screenshot.whoisxmlapi.com/api/v1?apiKey=${apiKey}&url=${encodeURIComponent(url)}&type=png&quality=99&fullPage=true&retina=true`;
+
   try {
-    const fileId = randomId(randomIdlen, randomIdpattern);
-    const outputDir = path.join(__dirname, '..', 'image');
+    // スクリーンショットを取得
+    const response = await axios.get(screenshotApiUrl, { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
+
+    // 保存先ディレクトリが存在しない場合は作成
     if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
+      fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
+    // ローカルに画像を保存
+    fs.writeFileSync(localFilePath, imageBuffer);
 
-    const screenshotBuffer = await screenshotV2(url, {
-       fullPage: true,
-       quality: 100,
-    });
-    fs.writeFileSync(localFilePath, screenshotBuffer);
-
+    // Chatworkに送信するためのFormDataを作成
     const formData = new FormData();
-    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append(
+      'message',
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n以下のURLのスクリーンショットを送信します: ${url}`
+    );
     formData.append('file', fs.createReadStream(localFilePath));
 
+    // Chatwork APIのエンドポイント
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
     const headers = {
       ...formData.getHeaders(),
       'x-chatworktoken': CHATWORK_API_TOKEN,
     };
 
+    // Chatworkに画像をアップロード
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+    console.log('スクリーンショットがChatworkに送信されました:', uploadResponse.data);
 
+    // ローカルファイルを削除
     fs.unlinkSync(localFilePath);
   } catch (error) {
-    console.error('ファイル送信でエラーが発生しました', error);
+    console.error('エラーが発生しました:', error.message);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーが発生しました。\n${error.message}`, roomId);
   }
 }
 
