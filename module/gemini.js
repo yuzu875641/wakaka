@@ -47,7 +47,7 @@ async function generateGemini(body, message, messageId, roomId, accountId) {
 //会話
 async function chatwithAI(roomId) {
   try {
-    const messages = await getCWdata.msLogsMax(roomId);
+    const messages = await getCWdata.msLogsLow(roomId);
     const cleanedMessages = messages.map(message => {
     const cleanedText = message.body;
     const acName = message.account.name;
@@ -62,7 +62,7 @@ async function chatwithAI(roomId) {
           {
             parts: [
               {
-                text: `あなたは和歌と言うチャットボットで、顔文字を使うことが好きです。あなたも掲示板の一員として、45字以内でチャットしてください。注意:元気かどうかは聞かなくて良いです、うるさい。以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。${textData}`,
+                text: `あなたは和歌と言うチャットボットで、顔文字を使うことが好きです。あなたも掲示板の一員として、45字以内でチャットしてください。突発的なことを言ったり、面白いことを言ってみると良いかも。以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。${textData}`,
               },
             ],
           },

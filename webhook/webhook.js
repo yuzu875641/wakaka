@@ -39,15 +39,6 @@ async function getchat(req, res) {
     await wakamesetup.welcomedayo(body, message, messageId, roomId, accountId);
     return res.sendStatus(200);
   }
-  
-  if (body.includes("和歌")) {
-    await wakameAI.chatwithAI(roomId);
-  }
-  
-  const randomValue = Math.random();
-  if (randomValue < 0.3) {
-    await wakameAI.chatwithAI(roomId);
-  }
 
   res.sendStatus(200);
 }
