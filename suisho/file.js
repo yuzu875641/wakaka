@@ -58,9 +58,9 @@ async function sendFile(roomId, url, filename, accountId, messageId) {
 }
 
 //html取得して送信
-async function sendHtmlFile(roomId, url, accountId, messageId) {
+async function sendHtmlFile(roomId, body, accountId, messageId) {
     try {
-        console.log(url);
+        const url = body.replace(/\[To:\d+\]和歌さん|\/htmlget\/|\s+/g, "");
         const fileId = randomId(randomIdlen, randomIdpattern);
         const outputDir = path.join(__dirname, '..', 'image');
         if (!fs.existsSync(outputDir)) {
@@ -70,7 +70,11 @@ async function sendHtmlFile(roomId, url, accountId, messageId) {
         const localFilePath = path.join(outputDir, `${roomId}-${fileId}.html`);
 
         const writer = fs.createWriteStream(localFilePath);
-        const response = await axios.get(url);
+        const response = await axios({
+          method: 'get',
+          url: url,
+          responseType: 'stream',
+        });
         await response.data.pipe(writer);
 
         await new Promise((resolve, reject) => {
