@@ -228,7 +228,7 @@ async function sendsiteshotFile(roomId, url, accountId, messageId) {
 
 //画像生成
 async function generateImageAI(roomId, prompt, accountId, messageId) {
-  const generator = new PollinationsImageGenerator();
+  const fileId = randomId(randomIdlen, randomIdpattern);
   const outputDir = path.join(__dirname, 'image');
 
   const params = {
@@ -239,23 +239,31 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
     private: false,
     width: 768,
     height: 1100,
-    enhance: true
+    enhance: true,
   };
 
+  const imageUrl = `https://pollinations.ai/p/${encodeURIComponent(params.prompt)}?width=${params.width}&height=${params.height}&seed=${params.seed}&model=${params.model}&nologo=${params.nologo}&private=${params.private}&enhance=${params.enhance}`;
+
   try {
-    const imageBuffer = await generator.generateImage(params);
-    const resizedimageBuffer = await sharp(imageBuffer)
-        .resize(768, 1024)
-        .toBuffer();
+    const response = await axios.get(imageUrl, { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
+
+    const resizedImageBuffer = await sharp(imageBuffer)
+      .resize(768, 1024)
+      .toBuffer();
 
     if (!fs.existsSync(outputDir)) {
-      await fs.mkdir(outputDir, { recursive: true });
+      fs.mkdirSync(outputDir, { recursive: true });
     }
-    const localFilePath = path.join(outputDir, `generated-image.jpg`);
-    await fs.writeFile(localFilePath, imageBuffer);
+
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
+    fs.writeFileSync(localFilePath, resizedImageBuffer);
 
     const formData = new FormData();
-    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append(
+      'message',
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`
+    );
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -267,9 +275,10 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
     console.log('画像がChatworkに送信されました:', uploadResponse.data);
 
-    await fs.unlink(localFilePath);
+    fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('エラーが発生しました:', error.message);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。\n${error.message}`, roomId);
   }
 }
 
