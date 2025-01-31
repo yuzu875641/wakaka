@@ -88,5 +88,6 @@ async function chatwithAI(roomId) {
 }
 
 module.exports = {
-    generateGemini
+    generateGemini,
+    chatwithAI
 };
