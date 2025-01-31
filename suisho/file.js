@@ -233,12 +233,12 @@ async function generateAndSendImageToChatwork(roomId, promot, accountId, message
 
   const params = {
     prompt: prompt,
-    model: 'flux',
+    model: 'flux-anime',
     seed: 1736955450,
     nologo: true,
     private: false,
-    width: 350,
-    height: 195,
+    width: 768,
+    height: 1024,
     enhance: true
   };
 
