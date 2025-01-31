@@ -32,7 +32,8 @@ async function makeitaquote(body, message, messageId, roomId, accountId) {
       const acid = response.data.account.account_id;
       const ms = response.data.body;
       
-      const message = ms.replace(/\[To:\d+\]/g, '@');
+      const message1 = ms.replace(/\[To:\d+\]/g, '@');
+      const message = message1.replace(/\[rp aid=\d+ to=\d+-\d+\]/g, '@');
       console.log(name);
       console.log(imageUrl);
       console.log(acid);
