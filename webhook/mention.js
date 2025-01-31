@@ -52,7 +52,7 @@ async function mentionWebhook(req, res) {
             return res.sendStatus(200);
         }
 
-        if (body.includes("[rp aid=9912086")) {
+        if (body.includes("[rp aid=9912086]")) {
             return res.sendStatus(200);
         }
 
