@@ -234,7 +234,7 @@ async function generateAndSendImageToChatwork(roomId, promot, accountId, message
   const params = {
     prompt: prompt,
     model: 'flux-anime',
-    seed: 1736955450,
+    seed: 800001,
     nologo: true,
     private: false,
     width: 768,
