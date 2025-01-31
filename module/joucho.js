@@ -21,8 +21,14 @@ async function imageAI(body, message, messageId, roomId, accountId) {
   return;
 }
 
+async function ggimageAI(body, message, messageId, roomId, accountId) {
+    await filetocw.gggenerateImageAI(roomId, message, accountId, messageId);
+  return;
+}
+
 module.exports = {
     htmlget,
     shotget,
-    imageAI
+    imageAI,
+    ggimageAI
 };

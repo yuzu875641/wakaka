@@ -29,7 +29,8 @@ const commands = {
   "roomicon": CWinfoplay.Roomicon,
   "htmlget": jouchowakame.htmlget,
   "shotget": jouchowakame.shotget,
-  "imageAI": jouchowakame.imageAI
+  "imageAI": jouchowakame.imageAI,
+  "ggimage": jouchowakame.ggimageAI
 };
 
 //コマンド

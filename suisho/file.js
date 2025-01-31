@@ -284,11 +284,68 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
   }
 }
 
+//画像生成(ランダム)
+async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
+  const fileId = randomId(randomIdlen, randomIdpattern);
+  const outputDir = path.join(__dirname, 'image');
+  const seed = Math.floor(Math.random() * 1000000);
+  const params = {
+    prompt: prompt,
+    model: 'flux',
+    seed: seed,
+    nologo: true,
+    private: false,
+    width: 768,
+    height: 1100,
+    enhance: true,
+  };
+
+  const imageUrl = `https://pollinations.ai/p/${encodeURIComponent(params.prompt)}?width=${params.width}&height=${params.height}&seed=${params.seed}&model=${params.model}&nologo=${params.nologo}&private=${params.private}&enhance=${params.enhance}`;
+
+  try {
+    const response = await axios.get(imageUrl, { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
+
+    const resizedImageBuffer = await sharp(imageBuffer)
+      .resize(768, 1024)
+      .toBuffer();
+
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
+    fs.writeFileSync(localFilePath, resizedImageBuffer);
+
+    const formData = new FormData();
+    formData.append(
+      'message',
+      `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`
+    );
+    formData.append('file', fs.createReadStream(localFilePath));
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+    console.log('画像がChatworkに送信されました:', uploadResponse.data);
+
+    fs.unlinkSync(localFilePath);
+  } catch (error) {
+    console.error('エラーが発生しました:', error.message);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。\n${error.message}`, roomId);
+  }
+}
+
 module.exports = {
     sendFile,
     sendHtmlFile,
     sendFileyt,
     sendmiaq,
     sendsiteshotFile,
-    generateImageAI
+    generateImageAI,
+    gggenerateImageAI
 };
