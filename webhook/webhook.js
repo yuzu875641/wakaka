@@ -39,6 +39,11 @@ async function getchat(req, res) {
     await wakamesetup.welcomedayo(body, message, messageId, roomId, accountId);
     return res.sendStatus(200);
   }
+  
+  if (message === "[dtext:chatroom_chat_joined]") {
+    await wakamesetup.welcomenanodayo(body, message, messageId, roomId, accountId);
+    return res.sendStatus(200);
+  }
 
   res.sendStatus(200);
 }

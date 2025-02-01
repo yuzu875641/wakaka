@@ -66,6 +66,37 @@ async function welcomedayo(body, message, messageId, roomId, accountId) {
   return;
 }
 
+async function welcomenanodayo(body, message, messageId, roomId, accountId) {
+  const welcomeId = accountId;
+  
+  const memberinfo = await getCWdata.getChatworkMember(roomId, welcomeId);
+  
+  await messageedit.sendchatwork(
+    `[rp aid=${welcomeId} to=${roomId}-${messageId}][pname:${welcomeId}]さん\nようこそ！あなたのアカウント情報を解析中です...`,
+    roomId
+  );
+  await new Promise(resolve => setTimeout(resolve, 5000));
+  await messageedit.sendchatwork(
+    `[info][title]解析データ[/title]name: ${memberinfo.name}\naccountId: ${memberinfo.account_id}\nuserId: ${memberinfo.chatwork_id}\norganizationId: ${memberinfo.organization_id}[/info]
+    [info]アカウントへのログインを試みています...[/info]`,
+    roomId
+  );
+  const randomValue = Math.random();
+  await new Promise(resolve => setTimeout(resolve, 5000));
+  if (randomValue < 0.3) {
+   await messageedit.sendchatwork(
+    `[info]require(pass)\ntoken: ok\n[picon:${welcomeId}]のアカウントのログインに成功しました☑️[/info]`,
+    roomId
+   );
+  } else{
+   await messageedit.sendchatwork(
+    `[info]Error: pass is required!\n[picon:${welcomeId}]のアカウントの正しいパスワードを取得できませんでした[/info]`,
+    roomId
+   );
+  }
+  return;
+}
+
 module.exports = {
     wakamehelp,
     wakamesetup,
