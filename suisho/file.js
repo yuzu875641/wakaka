@@ -290,7 +290,7 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
 async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
   const fileId = randomId(randomIdlen, randomIdpattern);
   const outputDir = path.join(__dirname, 'image');
-  const seed = Math.floor(Math.random() * 1000000);
+  const seed = Math.floor(Math.random() * 1000000) + 1;
   const params = {
     prompt: prompt,
     model: 'flux',
