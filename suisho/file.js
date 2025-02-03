@@ -282,7 +282,7 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('エラーが発生しました:', error.message);
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。\n${error.message}`, roomId);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。`, roomId);
   }
 }
 
@@ -338,7 +338,7 @@ async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('エラーが発生しました:', error.message);
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。\n${error.message}`, roomId);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、エラーとしてマーク。`, roomId);
   }
 }
 
