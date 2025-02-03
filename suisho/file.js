@@ -237,7 +237,7 @@ async function generateImageAI(roomId, prompt, accountId, messageId) {
 
   const params = {
     prompt: prompt,
-    model: 'flux',
+    model: 'flux-pro',
     seed: 338,
     nologo: true,
     private: false,
@@ -293,7 +293,7 @@ async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
   const seed = Math.floor(Math.random() * 1000000);
   const params = {
     prompt: prompt,
-    model: 'flux',
+    model: 'flux-pro',
     seed: seed,
     nologo: true,
     private: false,
