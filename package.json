@@ -13,7 +13,8 @@
     "form-data": "^4.0.1",
     "compression": "^1.7.5",
     "ytsr": "latest",
-    "@supabase/supabase-js": "^2.48.0"
+    "@supabase/supabase-js": "^2.48.0",
+    "luxon": "^3.5.0"
   },
   "narflinger": {
     "basenames": [
