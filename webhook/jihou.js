@@ -43,24 +43,31 @@ async function sendFile(roomId, url) {
     }
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
+    const jpegFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
 
+    const writer = fs.createWriteStream(localFilePath);
     const response = await axios({
       method: 'get',
       url: url,
-      responseType: 'arraybuffer',
+      responseType: 'stream',
+    });
+    response.data.pipe(writer);
+
+    await new Promise((resolve, reject) => {
+      writer.on('finish', resolve);
+      writer.on('error', reject);
     });
 
-    await sharp(response.data)
+    await sharp(localFilePath)
       .jpeg({ quality: 90 })
-      .toFile(localFilePath);
+      .toFile(jpegFilePath);
     
     const timenow = japanTime.toFormat('H時m分');
     
     const newsde = await JapaneseNews();
-    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語で変換してください。${newsde}`;
+    console.log(newsde);
+    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語に変換してください。${newsde}`;
     const textresponse = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(pnprompt)}?model=deepseek`);
-    
-    console.log("wawa4")
     
     const formData = new FormData();
     formData.append('message', `[info][title]${timenow}をお知らせ[/title]${textresponse.data}[/info]`);
@@ -88,7 +95,7 @@ async function JapaneseNews() {
       const articles = response.data.articles;
       const randomIndex = Math.floor(Math.random() * articles.length);
       const article = articles[randomIndex];
-      return `${article.title} - ${article.description}`;
+      return `${article.title} - ${article.content}`;
     } else {
       return 'error';
     }
