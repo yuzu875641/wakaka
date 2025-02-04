@@ -5,6 +5,7 @@ const fs = require('fs');
 const randomId = require('random-id');
 const axios = require('axios');
 const { DateTime } = require('luxon');
+const geminiAPIKey = process.env.GEMINI_API;
 
 const japanTime = DateTime.now().setZone('Asia/Tokyo');
 
@@ -67,11 +68,33 @@ async function sendFile(roomId, url) {
     const newsde = await JapaneseNews();
     console.log(newsde);
     const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語に変換してください。${newsde}`;
-    const textresponse = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(pnprompt)}?model=deepseek`);
+    const teresponse = await axios.post(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
+      {
+        contents: [
+          {
+            parts: [
+              {
+                text: pnprompt,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const responseContent = teresponse.data.candidates[0].content;
+    let responseParts = responseContent.parts.map((part) => part.text).join("\n");
+    
     
     const formData = new FormData();
-    formData.append('message', `[info][title]${timenow}をお知らせ[/title]${textresponse.data}[/info]`);
-    formData.append('file', fs.createReadStream(localFilePath));
+    formData.append('message', `[info][title]${timenow}をお知らせ[/title]${responseParts}[/info]`);
+    formData.append('file', fs.createReadStream(jpegFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
     const headers = {
@@ -82,8 +105,9 @@ async function sendFile(roomId, url) {
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
 
     fs.unlinkSync(localFilePath);
+    fs.unlinkSync(jpegFilePath);
   } catch (error) {
-    console.log('ファイル送信でエラーが発生しました');
+    console.log('ファイル送信でエラーが発生しました', error);
   }
 }
 
