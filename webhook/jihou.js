@@ -23,7 +23,7 @@ async function jihou(req, res) {
   }
   
   const randomValue = Math.random();
-  if (randomValue < 0.01) {
+  if (randomValue < 0.07) {
     await jihougo(req, res);
   }
   
