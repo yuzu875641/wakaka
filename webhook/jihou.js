@@ -71,6 +71,10 @@ async function sendFile(roomId, url) {
     
     const timenow = japanTime.toFormat('H時m分');
     
+    const newsde = await JapaneseNews();
+    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言ったフランクな内容に変換してください。${newsde}`;
+    const textresponse = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(pnprompt)}?model=deepseek`);
+    
     const formData = new FormData();
     formData.append('message', `[info][title]${timenow}をお知らせ[/title][/info]さん`);
     formData.append('file', fs.createReadStream(localFilePath));
