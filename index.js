@@ -56,3 +56,7 @@ app.get("/generate", (req, res) => {
 app.post("/generate", (req, res) => {
   makeitaquote(req, res)
 });
+
+app.post("/jiho", (req, res) => {
+  makeitaquote(req, res)
+});

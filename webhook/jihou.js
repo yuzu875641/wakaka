@@ -106,3 +106,4 @@ async function JapaneseNews() {
     return 'error';
   }
 }
+
