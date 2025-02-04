@@ -9,7 +9,7 @@ const geminiAPIKey = process.env.GEMINI_API;
 
 const japanTime = DateTime.now().setZone('Asia/Tokyo');
 
-const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
+const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;
 
 var randomIdlen = 30;
@@ -38,28 +38,19 @@ async function sendFile(roomId, url) {
   console.log("wawa3")
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
+    const fileId2 = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
-    const jpegFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
+    const jpegFilePath = path.join(outputDir, `${roomId}-${fileId2}.jpeg`);
 
-    const writer = fs.createWriteStream(localFilePath);
-    const response = await axios({
-      method: 'get',
-      url: url,
-      responseType: 'stream',
-    });
-    response.data.pipe(writer);
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
 
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-    });
-
-    await sharp(localFilePath)
+    await sharp(imageBuffer)
       .jpeg({ quality: 90 })
       .toFile(jpegFilePath);
     
@@ -90,7 +81,7 @@ async function sendFile(roomId, url) {
 
     const responseContent = teresponse.data.candidates[0].content;
     let responseParts = responseContent.parts.map((part) => part.text).join("\n");
-    
+    responseParts = responseParts.replace(/\*/g, "");
     
     const formData = new FormData();
     formData.append('message', `[info][title]${timenow}をお知らせ[/title]${responseParts}[/info]`);
