@@ -28,17 +28,13 @@ const makeitaquote = require('./src/miaq');
 const getchat = require('./webhook/webhook');
 const wakajiho = require('./webhook/jihou');
 
-const r34_random = require "r34-module"
-
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
 app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.post("/papa", (req, res) => {
-  makeitaquote(req, res)
-});
+
 
 app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
