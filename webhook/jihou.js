@@ -19,23 +19,22 @@ const wataame = process.env.wataame || "watawata";
 async function jihou(req, res) {
   const Id = req.body.checkId;
   
-  if (Id === wataame) {
+  if (!Id === wataame) {
     return res.sendStatus(200);
   }
   
-  const randomValue = Math.random();
-  if (randomValue < 0.5) {
     await jihougo();
-  }
-
+  
   res.sendStatus(200);
 }
 
 async function jihougo() {
+  console.log("wakameda2")
   await sendFile(383920733, "https://pic.re/image");
 }
 
 async function sendFile(roomId, url) {
+  console.log("wawa3")
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
@@ -61,11 +60,11 @@ async function sendFile(roomId, url) {
     const timenow = japanTime.toFormat('H時m分');
     
     const newsde = await JapaneseNews();
-    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に変換してください。${newsde}`;
+    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語で変換してください。${newsde}`;
     const textresponse = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(pnprompt)}?model=deepseek`);
     
     const formData = new FormData();
-    formData.append('message', `[info][title]${timenow}をお知らせ[/title]${textresponse.data}[/info]さん`);
+    formData.append('message', `[info][title]${timenow}をお知らせ[/title]${textresponse.data}[/info]`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -78,7 +77,7 @@ async function sendFile(roomId, url) {
 
     fs.unlinkSync(localFilePath);
   } catch (error) {
-    console.error('ファイル送信でエラーが発生しました');
+    console.log('ファイル送信でエラーが発生しました');
   }
 }
 
@@ -87,13 +86,7 @@ async function JapaneseNews() {
   const randomCategory = categories[Math.floor(Math.random() * categories.length)];
 
   try {
-    const response = await axios.get(`https://newsapi.org/v2/top-headlines`, {
-      params: {
-        country: 'jp',
-        category: randomCategory,
-        apiKey: apiKey
-      }
-    });
+    const response = await axios.get(`https://newsapi.org/v2/everything?q=tesla&from=2025-02-01&sortBy=publishedAt&apiKey=${apiKey}`);
 
     if (response.data.articles.length > 0) {
       const article = response.data.articles[0];
@@ -102,8 +95,12 @@ async function JapaneseNews() {
       return 'error';
     }
   } catch (error) {
-    console.error('エラーが発生しました:', error);
+    console.log('エラーが発生しました:', error);
     return 'error';
   }
 }
 
+module.exports = {
+    jihou,
+    JapaneseNews
+};

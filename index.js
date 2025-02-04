@@ -26,6 +26,7 @@ const axios = require('axios');
 const mentionWebhook = require('./webhook/mention');
 const makeitaquote = require('./src/miaq');
 const getchat = require('./webhook/webhook');
+const wakajiho = require('./webhook/jihou');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
@@ -58,5 +59,6 @@ app.post("/generate", (req, res) => {
 });
 
 app.post("/jiho", (req, res) => {
-  makeitaquote(req, res)
+  console.log("wakame")
+  wakajiho.jihou(req, res)
 });
