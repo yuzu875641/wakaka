@@ -9,6 +9,7 @@ const { DateTime } = require('luxon');
 const japanTime = DateTime.now().setZone('Asia/Tokyo');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
+const apiKey = process.env.newskey;
 
 var randomIdlen = 30;
 var randomIdpattern = 'aA0'
@@ -85,5 +86,30 @@ async function sendFile(roomId, url) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました');
+  }
+}
+
+async function JapaneseNews() {
+  const categories = ['business', 'entertainment', 'health', 'science', 'sports', 'technology'];
+  const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+
+  try {
+    const response = await axios.get(`https://newsapi.org/v2/top-headlines`, {
+      params: {
+        country: 'jp',
+        category: randomCategory,
+        apiKey: apiKey
+      }
+    });
+
+    if (response.data.articles.length > 0) {
+      const article = response.data.articles[0];
+      return `${article.title} - ${article.description}`;
+    } else {
+      return 'error';
+    }
+  } catch (error) {
+    console.error('エラーが発生しました:', error);
+    return 'error';
   }
 }
