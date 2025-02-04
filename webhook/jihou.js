@@ -24,35 +24,42 @@ async function jihou(req, res) {
     return res.sendStatus(200);
   }
   
-    await jihougo();
+  const randomValue = Math.random();
+  if (randomValue < 0.01) {
+    await jihougo(req, res);
+  }
   
   res.sendStatus(200);
 }
 
-async function jihougo() {
+async function jihougo(req, res) {
   console.log("wakameda2")
-  await sendFile(383920733, "https://pic.re/image");
+  await sendFile(382774811, "https://pic.re/image");
+  res.sendStatus(200);
 }
 
 async function sendFile(roomId, url) {
-  console.log("wawa3")
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
-    const fileId2 = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
-    const jpegFilePath = path.join(outputDir, `${roomId}-${fileId2}.jpeg`);
-
+    
     const response = await axios.get(url, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
-
-    await sharp(imageBuffer)
+    
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    
+    const bufferjpeg = await sharp(imageBuffer)
       .jpeg({ quality: 90 })
-      .toFile(jpegFilePath);
+      .toBuffer();
+    
+    fs.writeFileSync(localFilePath, bufferjpeg);
     
     const timenow = japanTime.toFormat('H時m分');
     
@@ -85,7 +92,7 @@ async function sendFile(roomId, url) {
     
     const formData = new FormData();
     formData.append('message', `[info][title]${timenow}をお知らせ[/title]${responseParts}[/info]`);
-    formData.append('file', fs.createReadStream(jpegFilePath));
+    formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
     const headers = {
@@ -96,7 +103,6 @@ async function sendFile(roomId, url) {
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
 
     fs.unlinkSync(localFilePath);
-    fs.unlinkSync(jpegFilePath);
   } catch (error) {
     console.log('ファイル送信でエラーが発生しました', error);
   }
