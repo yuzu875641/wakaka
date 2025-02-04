@@ -33,7 +33,6 @@ async function jihou(req, res) {
 }
 
 async function jihougo(req, res) {
-  console.log("wakameda2")
   await sendFile(382774811, "https://pic.re/image");
   res.sendStatus(200);
 }
@@ -91,7 +90,7 @@ async function sendFile(roomId, url) {
     responseParts = responseParts.replace(/\*/g, "");
     
     const formData = new FormData();
-    formData.append('message', `[info][title]${timenow}をお知らせ[/title]${responseParts}[/info]`);
+    formData.append('message', `[info][title]${timenow}をおしらせ[/title]${responseParts}[/info]`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -128,5 +127,6 @@ async function JapaneseNews() {
 
 module.exports = {
     jihou,
-    JapaneseNews
+    JapaneseNews,
+    sendFile
 };

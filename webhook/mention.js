@@ -13,6 +13,8 @@ const omikuji = require('../module/omikuji');
 const wakameSetUp = require('../module/setup');
 const wakametube = require('../module/wakametube');
 
+const jihouchan = require('../webhook/jihou');
+
 //コマンドリスト
 const commands = {
   "ヘルプ": wakameSetUp.wakamehelp,
@@ -30,7 +32,8 @@ const commands = {
   "htmlget": jouchowakame.htmlget,
   "shotget": jouchowakame.shotget,
   "imageAI": jouchowakame.imageAI,
-  "ggimage": jouchowakame.ggimageAI
+  "ggimage": jouchowakame.ggimageAI,
+  "時報": jihouchan.jihoum
 };
 
 //コマンド
