@@ -37,6 +37,10 @@ async function jihougo(req, res) {
   res.sendStatus(200);
 }
 
+async function jihoum(body, message, messageId, roomId, accountId) {
+  await sendFile(roomId, "https://pic.re/image");
+}
+
 async function sendFile(roomId, url) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
@@ -45,7 +49,7 @@ async function sendFile(roomId, url) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
     
     const response = await axios.get(url, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
@@ -128,5 +132,6 @@ async function JapaneseNews() {
 module.exports = {
     jihou,
     JapaneseNews,
-    sendFile
+    sendFile,
+    jihoum
 };
