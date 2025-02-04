@@ -7,8 +7,6 @@ const axios = require('axios');
 const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
-const japanTime = DateTime.now().setZone('Asia/Tokyo');
-
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;
 
@@ -64,6 +62,7 @@ async function sendFile(roomId, url) {
     
     fs.writeFileSync(localFilePath, bufferjpeg);
     
+    const japanTime = DateTime.now().setZone('Asia/Tokyo');
     const timenow = japanTime.toFormat('H時m分');
     
     const newsde = await JapaneseNews();
