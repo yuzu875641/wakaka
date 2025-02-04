@@ -38,7 +38,7 @@ async function jihougo(req, res) {
   }
   
   const randomValue = Math.random();
-  if (randomValue < 0.5) {
+  if (randomValue < 0.2) {
     await jihougo();
   }
 
@@ -68,9 +68,10 @@ async function sendFile(roomId, url) {
       writer.on('error', reject);
     });
     
-    const formattedTime = japanTime.toFormat('H時m分');
+    const timenow = japanTime.toFormat('H時m分');
+    
     const formData = new FormData();
-    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append('message', `[info][title]${timenow}をお知らせ[/title][/info]さん`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
