@@ -131,7 +131,7 @@ async function JapaneseNews() {
 //画像のおまかせ表示
 async function omakasendFile(body, message, messageId, roomId, accountId) {
   try {
-    const url = 
+    const url = `https://pic.re/image?in=${message}`;
     const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
@@ -153,38 +153,8 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
     
     fs.writeFileSync(localFilePath, bufferjpeg);
     
-    const japanTime = DateTime.now().setZone('Asia/Tokyo');
-    const timenow = japanTime.toFormat('H時m分');
-    
-    const newsde = await JapaneseNews();
-    console.log(newsde);
-    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語に変換してください。${newsde}`;
-    const teresponse = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
-      {
-        contents: [
-          {
-            parts: [
-              {
-                text: pnprompt,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-
-    const responseContent = teresponse.data.candidates[0].content;
-    let responseParts = responseContent.parts.map((part) => part.text).join("\n");
-    responseParts = responseParts.replace(/\*/g, "");
-    
     const formData = new FormData();
-    formData.append('message', `[info][title]${timenow}をおしらせ[/title]${responseParts}[/info]`);
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
@@ -205,5 +175,6 @@ module.exports = {
     jihou,
     JapaneseNews,
     sendFile,
-    jihoum
+    jihoum,
+    omakasendFile
 };

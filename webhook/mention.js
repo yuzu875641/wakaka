@@ -33,7 +33,8 @@ const commands = {
   "shotget": jouchowakame.shotget,
   "imageAI": jouchowakame.imageAI,
   "ggimage": jouchowakame.ggimageAI,
-  "時報": jihouchan.jihoum
+  "時報": jihouchan.jihoum,
+  "image": jihouchan.omakasendFile
 };
 
 //コマンド
