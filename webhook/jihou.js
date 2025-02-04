@@ -44,24 +44,23 @@ async function sendFile(roomId, url) {
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
 
-    const writer = fs.createWriteStream(localFilePath);
     const response = await axios({
       method: 'get',
       url: url,
-      responseType: 'stream',
+      responseType: 'arraybuffer',
     });
-    response.data.pipe(writer);
 
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-    });
+    await sharp(response.data)
+      .jpeg({ quality: 90 })
+      .toFile(localFilePath);
     
     const timenow = japanTime.toFormat('H時m分');
     
     const newsde = await JapaneseNews();
     const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語で変換してください。${newsde}`;
     const textresponse = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(pnprompt)}?model=deepseek`);
+    
+    console.log("wawa4")
     
     const formData = new FormData();
     formData.append('message', `[info][title]${timenow}をお知らせ[/title]${textresponse.data}[/info]`);
@@ -82,14 +81,13 @@ async function sendFile(roomId, url) {
 }
 
 async function JapaneseNews() {
-  const categories = ['business', 'entertainment', 'health', 'science', 'sports', 'technology'];
-  const randomCategory = categories[Math.floor(Math.random() * categories.length)];
-
   try {
     const response = await axios.get(`https://newsapi.org/v2/everything?q=tesla&from=2025-02-01&sortBy=publishedAt&apiKey=${apiKey}`);
 
     if (response.data.articles.length > 0) {
-      const article = response.data.articles[0];
+      const articles = response.data.articles;
+      const randomIndex = Math.floor(Math.random() * articles.length);
+      const article = articles[randomIndex];
       return `${article.title} - ${article.description}`;
     } else {
       return 'error';
