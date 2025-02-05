@@ -18,6 +18,8 @@ class R34Utils {
         if (imageUrls.length === 0) {
             throw new Error("NO_RESULTS_FOUND");
         }
+      
+        console.log(ima)
 
         return imageUrls[Math.floor(Math.random() * imageUrls.length)];
     }
