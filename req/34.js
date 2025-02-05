@@ -5,7 +5,8 @@ class R34Utils {
         this.providers = {
             XXX: 'http://api.rule34.xxx/index.php?page=dapi&s=post&q=index&limit=200&tags=',
             YANDERE: 'https://yande.re/post.xml?limit=200&tags=',
-            PAHEAL: 'https://rule34.paheal.net/rss/images/'
+            PAHEAL: 'https://rule34.paheal.net/rss/images/',
+            LOLIAPP: 'https://api.lolicon.app/setu/v2?r18=1&num=20&'
         };
     }
 
