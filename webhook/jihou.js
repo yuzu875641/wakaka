@@ -8,6 +8,7 @@ const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
 const sendfile = require('../jihou/sendfile');
+const messageedit = require('../suisho/message');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;
@@ -42,7 +43,13 @@ async function jihoum(body, message, messageId, roomId, accountId) {
 }
 
 async function rimage(body, message, messageId, roomId, accountId) {
-  await sendfile.rrr34(body, message, messageId, roomId, accountId);
+    const allowedRoomIds = [382774811, 383920733];
+    if (!allowedRoomIds.includes(roomId)) {
+        await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nこのルームではharusameコマンドの利用が許可されていません`, roomId);
+        return;
+    }
+
+    await sendfile.rrr34(body, message, messageId, roomId, accountId);
 }
 
 module.exports = {
