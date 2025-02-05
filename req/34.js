@@ -4,7 +4,7 @@ class R34Utils {
     constructor() {
         this.providers = {
             XXX: 'http://api.rule34.xxx/index.php?page=dapi&s=post&q=index&limit=200&tags=',
-            YANDERE: 'https://yande.re/post.xml?limit=350&tags=',
+            YANDERE: 'https://yande.re/post.xml?limit=250&tags=',
             PAHEAL: 'https://rule34.paheal.net/rss/images/',
             LOLIAPP: 'https://api.lolicon.app/setu/v2?r18=1&num=20&keyword='
         };
@@ -23,8 +23,6 @@ class R34Utils {
         if (imageUrls.length === 0) {
             throw new Error("見つからなかった(");
         }
-      
-        console.log(imageUrls);
 
         return imageUrls[Math.floor(Math.random() * imageUrls.length)];
     }

@@ -110,7 +110,7 @@ async function Lolijiho(roomId) {
     const text = Math.floor(Math.random() * results.length);
     
     const imageUrls = [];
-    imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=500&tags=${text}`));
+    imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=250&tags=${results[text]}`));
 
     const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
 
