@@ -6,13 +6,14 @@ class R34Utils {
             XXX: 'http://api.rule34.xxx/index.php?page=dapi&s=post&q=index&limit=200&tags=',
             YANDERE: 'https://yande.re/post.xml?limit=200&tags=',
             PAHEAL: 'https://rule34.paheal.net/rss/images/',
-            LOLIAPP: 'https://api.lolicon.app/setu/v2?r18=1&num=20&'
+            LOLIAPP: 'https://api.lolicon.app/setu/v2?r18=1&num=20&keyword='
         };
     }
 
     async getImageUrl(query) {
         const imageUrls = [];
         imageUrls.push(...await this.getImageURLFromSearch(this.getBooruUrl(query), 'YANDERE'));
+        imageUrls.push(...await this.getImageURLFromJson(this.getLoliappUrl(query), 'LOLIAPP'));
 
         if (imageUrls.length === 0) {
             imageUrls.push(...await this.getImageURLFromSearch(this.getXXUrl(query), 'XXX'));
@@ -49,6 +50,21 @@ class R34Utils {
             return [];
         }
     }
+  
+    async getImageURLFromJson(url) {
+       try {
+         console.log(url)
+           const response = await axios.get(url);
+           const responseBody = response.data;
+
+           const imageUrls = responseBody.data.map(item => item.urls.original);
+           console.log(imageUrls)
+           return imageUrls;
+       } catch (error) {
+           console.warn(`Failed to fetch r34 posts for source: ${url}`, error);
+           return [];
+       }
+   }  
 
     getXXUrl(query) {
         return `${this.providers.XXX}${encodeURIComponent(query)}`;
@@ -60,6 +76,10 @@ class R34Utils {
 
     getPahealUrl(query) {
         return `${this.providers.PAHEAL}${encodeURIComponent(query)}/1`;
+    }
+  
+    getLoliappUrl(query) {
+        return `${this.providers.LOLIAPP}${encodeURIComponent(query)}`;
     }
 }
 
