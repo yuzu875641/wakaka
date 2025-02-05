@@ -46,22 +46,20 @@ class R34Utils {
 
             return possibleLinks;
         } catch (error) {
-            console.warn(`Failed to fetch r34 posts for source: ${url}`, error);
+            console.warn(`サイト応答なし: ${url}`, error);
             return [];
         }
     }
   
     async getImageURLFromJson(url) {
        try {
-         console.log(url)
            const response = await axios.get(url);
            const responseBody = response.data;
 
            const imageUrls = responseBody.data.map(item => item.urls.original);
-           console.log(imageUrls)
            return imageUrls;
        } catch (error) {
-           console.warn(`Failed to fetch r34 posts for source: ${url}`, error);
+           console.warn(`サイト応答なし: ${url}`, error);
            return [];
        }
    }  
