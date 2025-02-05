@@ -88,7 +88,7 @@ async function sendFile(roomId, url) {
 }
 
 //ロリ時報！
-async function Lolijiho(roomId, text) {
+async function Lolijiho(roomId) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
@@ -101,7 +101,7 @@ async function Lolijiho(roomId, text) {
     const r34Utils = new r34();
     
     const imageUrls = [];
-    imageUrls.push(...await r34Utils.getImageURLFromJson(`https://api.lolicon.app/setu/v2?r18=0&num=20&keyword=${text}`));
+    imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=500&tags=kani_biimu`));
 
     const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
 

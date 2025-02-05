@@ -31,6 +31,11 @@ async function jihou(req, res) {
     return res.sendStatus(200);
   }
   
+  if (randomValue < 0.03) {
+    await sendfile.Lolijiho(382774811);
+    return res.sendStatus(200);
+  }
+  
   res.sendStatus(200);
 }
 
