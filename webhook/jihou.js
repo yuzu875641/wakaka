@@ -7,6 +7,8 @@ const axios = require('axios');
 const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
+const sendfile = require('../module/jihou/sendfile');
+
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;
 
@@ -31,51 +33,15 @@ async function jihou(req, res) {
 }
 
 async function jihougo(req, res) {
-  await sendFile(382774811, "https://pic.re/image");
+  await sendfile.sendFile(382774811, "https://pic.re/image");
   res.sendStatus(200);
 }
 
 async function jihoum(body, message, messageId, roomId, accountId) {
-  await sendFile(roomId, "https://pic.re/image");
+  await sendfile.sendFile(roomId, "https://pic.re/image");
 }
 
-async function sendFile(roomId, url) {
-  try {
-    const fileId = randomId(randomIdlen, randomIdpattern);
-    const outputDir = path.join(__dirname, '..', 'image');
-    if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
-    }
-
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
-    
-    const response = await axios.get(url, { responseType: 'arraybuffer' });
-    const imageBuffer = response.data;
-    
-    if (!fs.existsSync(outputDir)) {
-      fs.mkdirSync(outputDir, { recursive: true });
-    }
-    
-    const bufferjpeg = await sharp(imageBuffer)
-      .jpeg({ quality: 90 })
-      .toBuffer();
-    
-    fs.writeFileSync(localFilePath, bufferjpeg);
-    
-    const japanTime = DateTime.now().setZone('Asia/Tokyo');
-    const timenow = japanTime.toFormat('H時m分');
-    
-    const newsde = await JapaneseNews();
-    console.log(newsde);
-    const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語に変換してください。${newsde}`;
-    const teresponse = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
-      {
-        contents: [
-          {
-            parts: [
-              {
-                text: pnprompt,
+,
               },
             ],
           },
@@ -174,7 +140,5 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
 module.exports = {
     jihou,
     JapaneseNews,
-    sendFile,
     jihoum,
-    omakasendFile
 };
