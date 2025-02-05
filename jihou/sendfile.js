@@ -100,8 +100,17 @@ async function Lolijiho(roomId) {
     
     const r34Utils = new r34();
     
+    const results = [
+      "kani_biimu",
+      "ramchiqq",
+      "nanao_naru",
+      "karory",
+      "korei_riko"
+    ]
+    const text = Math.floor(Math.random() * results.length);
+    
     const imageUrls = [];
-    imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=500&tags=kani_biimu`));
+    imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=500&tags=${text}`));
 
     const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
 
