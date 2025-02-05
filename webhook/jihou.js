@@ -42,6 +42,10 @@ async function jihoum(body, message, messageId, roomId, accountId) {
   await sendfile.sendFile(roomId, "https://pic.re/image");
 }
 
+async function omakasendFile(body, message, messageId, roomId, accountId) {
+  await sendfile.omakasendFile(body, message, messageId, roomId, accountId);
+}
+
 async function rimage(body, message, messageId, roomId, accountId) {
     const allowedRoomIds = [382774811, 383920733];
     if (!allowedRoomIds.includes(roomId)) {
@@ -59,5 +63,6 @@ async function rimage(body, message, messageId, roomId, accountId) {
 module.exports = {
     jihou,
     jihoum,
-    rimage
+    rimage,
+    omakasendFile
 };

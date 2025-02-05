@@ -27,6 +27,7 @@ const mentionWebhook = require('./webhook/mention');
 const makeitaquote = require('./src/miaq');
 const getchat = require('./webhook/webhook');
 const wakajiho = require('./webhook/jihou');
+const wakajihohook = require('./webhook/jihouwebhook');
 
 const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
 
@@ -46,19 +47,19 @@ app.post("/getchat", (req, res) => {
   getchat(req, res)
 });
 
-
 app.get('/pp', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'miaq.html'));
 });          
 
-app.get("/generate", (req, res) => {
-  makeitaquote(req, res)
-});
-app.post("/generate", (req, res) => {
+app.all("/generate", (req, res) => {
   makeitaquote(req, res)
 });
 
 app.post("/jiho", (req, res) => {
   console.log("wakame")
   wakajiho.jihou(req, res)
+});
+
+app.post("/jihowebhook", (req, res) => {
+  wakajihohook.mentionWebhook(req, res)
 });
