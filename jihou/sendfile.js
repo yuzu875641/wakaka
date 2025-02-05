@@ -141,6 +141,9 @@ async function rrr34(body, message, messageId, roomId, accountId) {
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
     
+    const r34Utils = new r34();
+    const url = await r34Utils.getImageUrl(message);
+    
     const response = await axios.get(url, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
     
@@ -174,5 +177,6 @@ async function rrr34(body, message, messageId, roomId, accountId) {
 
 module.exports = {
     sendFile,
-    omakasendFile
+    omakasendFile,
+    rrr34
 };

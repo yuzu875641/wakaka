@@ -34,15 +34,6 @@ app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const erty = require('./req/34');
-
-app.get('/jaha', async (req, res) => {
-  const r34Utils = new erty();
-  const imageUrl = await r34Utils.getImageUrl('konosuba');
-  console.log('Random Image URL:', imageUrl);
-  res.end(JSON.stringify(process.versions, null, 2));
-});
-
 app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });

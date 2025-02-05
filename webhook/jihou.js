@@ -41,7 +41,12 @@ async function jihoum(body, message, messageId, roomId, accountId) {
   await sendfile.sendFile(roomId, "https://pic.re/image");
 }
 
+async function rimage(body, message, messageId, roomId, accountId) {
+  await sendfile.rrr34(body, message, messageId, roomId, accountId);
+}
+
 module.exports = {
     jihou,
-    jihoum
+    jihoum,
+    rimage
 };
