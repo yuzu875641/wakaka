@@ -7,7 +7,7 @@ const axios = require('axios');
 const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
-const sendfile = require('../module/jihou/sendfile');
+const sendfile = require('../jihou/sendfile');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;

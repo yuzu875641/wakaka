@@ -57,4 +57,4 @@ class R34Utils {
     }
 }
 
-module.exports = { R34Utils };
+module.exports = R34Utils;
