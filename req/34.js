@@ -16,11 +16,10 @@ class R34Utils {
         if (imageUrls.length === 0) {
             imageUrls.push(...await this.getImageURLFromSearch(this.getXXUrl(query), 'XXX'));
             imageUrls.push(...await this.getImageURLFromSearch(this.getPahealUrl(query), 'PAHEAL'));
-            throw new Error("NO_RESULTS_FOUND");
         }
       
         if (imageUrls.length === 0) {
-            throw new Error("NO_RESULTS_FOUND");
+            throw new Error("見つからなかった(");
         }
       
         console.log(imageUrls);
