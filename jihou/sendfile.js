@@ -87,6 +87,58 @@ async function sendFile(roomId, url) {
   }
 }
 
+//ロリ時報！
+async function Lolijiho(roomId) {
+  try {
+    const fileId = randomId(randomIdlen, randomIdpattern);
+    const outputDir = path.join(__dirname, '..', 'image');
+    if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
+    
+    const r34Utils = new r34();
+    
+    const imageUrls = [];
+    imageUrls.push(...await r34Utils.getImageURLFromJson(`https://api.lolicon.app/setu/v2?r18=0&num=20`));
+    
+    
+    
+    const response = await axios.get(Math.floor(Math.random() * imageUrls.length), { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
+    
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    
+    const bufferjpeg = await sharp(imageBuffer)
+      .jpeg({ quality: 90 })
+      .toBuffer();
+    
+    fs.writeFileSync(localFilePath, bufferjpeg);
+    
+    const japanTime = DateTime.now().setZone('Asia/Tokyo');
+    const timenow = japanTime.toFormat('H時m分');
+    
+    const formData = new FormData();
+    formData.append('message', `[info]${timenow}をおしらせ[/info]`);
+    formData.append('file', fs.createReadStream(localFilePath));
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+
+    fs.unlinkSync(localFilePath);
+  } catch (error) {
+    console.log('ファイル送信でエラーが発生しました', error);
+  }
+}
+
 //画像のおまかせ表示
 async function omakasendFile(body, message, messageId, roomId, accountId) {
   try {
@@ -131,51 +183,6 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
 }
 
 //ふぉおおおおおおおおお
-async function rrr34(body, message, messageId, roomId, accountId) {
-  try {
-    const fileId = randomId(randomIdlen, randomIdpattern);
-    const outputDir = path.join(__dirname, '..', 'image');
-    if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
-    }
-
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
-    
-    const r34Utils = new r34();
-    const url = await r34Utils.getImageUrl(message);
-    
-    const response = await axios.get(url, { responseType: 'arraybuffer' });
-    const imageBuffer = response.data;
-    
-    if (!fs.existsSync(outputDir)) {
-      fs.mkdirSync(outputDir, { recursive: true });
-    }
-    
-    const bufferjpeg = await sharp(imageBuffer)
-      .jpeg({ quality: 90 })
-      .toBuffer();
-    
-    fs.writeFileSync(localFilePath, bufferjpeg);
-    
-    const formData = new FormData();
-    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
-    formData.append('file', fs.createReadStream(localFilePath));
-
-    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
-    const headers = {
-      ...formData.getHeaders(),
-      'x-chatworktoken': CHATWORK_API_TOKEN,
-    };
-
-    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
-
-    fs.unlinkSync(localFilePath);
-  } catch (error) {
-    console.log('ファイル送信でエラーが発生しました', error);
-  }
-}
-
-//ロリ！
 async function rrr34(body, message, messageId, roomId, accountId) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
