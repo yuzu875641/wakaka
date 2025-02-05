@@ -40,7 +40,7 @@ async function jihoum(body, message, messageId, roomId, accountId) {
     await sendfile.sendFile(roomId, "https://pic.re/image");
     return;
   } else {
-    await sendfile.Lolijiho(roomId, "パンツ!パンツです!");
+    await sendfile.Lolijiho(roomId);
     return;
   } 
 }
