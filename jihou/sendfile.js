@@ -102,10 +102,10 @@ async function Lolijiho(roomId) {
     
     const imageUrls = [];
     imageUrls.push(...await r34Utils.getImageURLFromJson(`https://api.lolicon.app/setu/v2?r18=0&num=20`));
-    
-    
-    
-    const response = await axios.get(Math.floor(Math.random() * imageUrls.length), { responseType: 'arraybuffer' });
+
+    const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
     
     if (!fs.existsSync(outputDir)) {
@@ -229,6 +229,7 @@ async function rrr34(body, message, messageId, roomId, accountId) {
 
 module.exports = {
     sendFile,
+    Lolijiho,
     omakasendFile,
     rrr34
 };

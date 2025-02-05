@@ -27,19 +27,26 @@ async function jihou(req, res) {
   
   const randomValue = Math.random();
   if (randomValue < 0.01) {
-    await jihougo(req, res);
+    await sendfile.sendFile(382774811, "https://pic.re/image");
+    return res.sendStatus(200);
+  }
+  if (randomValue < 0.03) {
+    await sendfile.Lolijiho(382774811);
+    return res.sendStatus(200);
   }
   
   res.sendStatus(200);
 }
 
-async function jihougo(req, res) {
-  await sendfile.sendFile(382774811, "https://pic.re/image");
-  res.sendStatus(200);
-}
-
 async function jihoum(body, message, messageId, roomId, accountId) {
-  await sendfile.sendFile(roomId, "https://pic.re/image");
+  const randomValue = Math.random();
+  if (randomValue < 0.01) {
+    await sendfile.sendFile(roomId, "https://pic.re/image");
+    return;
+  } else {
+    await sendfile.Lolijiho(roomId);
+    return;
+  } 
 }
 
 async function omakasendFile(body, message, messageId, roomId, accountId) {
