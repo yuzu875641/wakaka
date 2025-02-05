@@ -48,8 +48,12 @@ async function rimage(body, message, messageId, roomId, accountId) {
         await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nこのルームではharusameコマンドの利用が許可されていません`, roomId);
         return;
     }
-
+    try {
     await sendfile.rrr34(body, message, messageId, roomId, accountId);
+    } catch(error) {
+        await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラー、あらら。`, roomId);
+        return;
+    }
 }
 
 module.exports = {
