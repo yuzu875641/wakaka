@@ -102,16 +102,17 @@ async function Lolijiho(roomId) {
     
     const results = [
       "kani_biimu",
-      "ramchiqq",
       "nanao_naru",
       "karory",
-      "korei_riko"
+      "muninshiki",
+      "ramchi",
+      
     ]
     const text = Math.floor(Math.random() * results.length);
     
     const imageUrls = [];
     imageUrls.push(...await r34Utils.getImageURLFromSearch(`https://yande.re/post.xml?limit=250&tags=${results[text]}`));
-
+    
     const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
 
     const response = await axios.get(url, { responseType: 'arraybuffer' });
