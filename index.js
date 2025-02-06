@@ -39,6 +39,14 @@ app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });
 
+const nsfw = require('./req/nsfw');
+
+app.get('/nn', async (req, res) => {
+  const sfwImage = await nsfw("nsfw", "nsfwNeko");
+  console.log("SFWネコ娘画像URL:", sfwImage);
+  res.end(JSON.stringify(process.versions, null, 2));
+});
+
 app.post("/webhook", (req, res) => {
   mentionWebhook.mentionWebhook(req, res)
 });
