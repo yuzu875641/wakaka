@@ -50,7 +50,7 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
 }
 
 async function rimage(body, message, messageId, roomId, accountId) {
-    const allowedRoomIds = [382774811, 383920733, 366961386, 384781317];
+    const allowedRoomIds = [382774811, 383920733, 366961386, 384781317, 379850565];
     if (!allowedRoomIds.includes(roomId)) {
         await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nこのルームではharusameコマンドの利用が許可されていません`, roomId);
         return;
