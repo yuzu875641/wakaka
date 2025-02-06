@@ -109,7 +109,8 @@ async function Lolijiho(roomId) {
       "professor_niyaniya",
       "namikishiho",
       "oryou",
-      "miyasaka_naco"
+      "miyasaka_naco",
+      "kino"
     ]
     const text = Math.floor(Math.random() * results.length);
     
