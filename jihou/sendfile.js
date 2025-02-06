@@ -9,7 +9,6 @@ const geminiAPIKey = process.env.GEMINI_API;
 
 const reqnews = require('../req/news');
 const r34 = require('../req/34');
-const nsfw = require('../req/nsfw');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 

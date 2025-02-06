@@ -14,8 +14,7 @@
     "compression": "^1.7.5",
     "ytsr": "latest",
     "@supabase/supabase-js": "^2.48.0",
-    "luxon": "^3.5.0",
-    "hmtai": "^3.2.3"
+    "luxon": "^3.5.0"
   },
   "narflinger": {
     "basenames": [
