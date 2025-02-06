@@ -9,6 +9,7 @@ const geminiAPIKey = process.env.GEMINI_API;
 
 const reqnews = require('../req/news');
 const r34 = require('../req/34');
+const messageedit = require('../suisho/message');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 
@@ -238,6 +239,7 @@ async function rrr34(body, message, messageId, roomId, accountId) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.log('ファイル送信でエラーが発生しました', error);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、見つかんないわ`, roomId);
   }
 }
 
