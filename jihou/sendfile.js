@@ -300,10 +300,11 @@ async function waifu(body, message, messageId, roomId, accountId) {
     
     const info = await reqwaifu.waifu("waifu");
     
-    const name = info.name.userPreferred;
+    const name = info.name.native;
     const image = info.image.large;
-    const des = 
-    
+    const des = info.description;
+    const age = info.age;
+    const se = info.gender;
     
     const response = await axios.get(image, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
