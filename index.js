@@ -39,6 +39,20 @@ app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });
 
+app.get("/tpv", async (req, res) => {
+  try {
+    const response = await axios.get(url, {
+      headers: {
+        Authorization: "Your-API-Token", // 自分のAPIトークンに置き換えてください
+      },
+    });
+    res.json(response.data); // 取得したデータをクライアントに返す
+  } catch (err) {
+    console.error("Error fetching data:", err.message);
+    res.status(500).send("Error fetching data");
+  }
+});
+
 app.post("/webhook", (req, res) => {
   mentionWebhook.mentionWebhook(req, res);
 });

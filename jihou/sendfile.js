@@ -10,6 +10,8 @@ const geminiAPIKey = process.env.GEMINI_API;
 const reqnews = require('../req/news');
 const r34 = require('../req/34');
 const reqkawaii = require('../req/kawaii');
+const reqwaifu = require('../req/waifu');
+
 const messageedit = require('../suisho/message');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
@@ -285,10 +287,53 @@ async function gif(body, message, messageId, roomId, accountId) {
   }
 }
 
+//ランダムキャラ
+async function waifu(body, message, messageId, roomId, accountId) {
+  try {
+    const fileId = randomId(randomIdlen, randomIdpattern);
+    const outputDir = path.join(__dirname, '..', 'image');
+    if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
+    
+    const info = await reqwaifu.waifu("waifu");
+    console.log(info);
+    
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    const imageBuffer = response.data;
+    
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    
+    fs.writeFileSync(localFilePath, imageBuffer);
+    
+    const formData = new FormData();
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append('file', fs.createReadStream(localFilePath));
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+
+    fs.unlinkSync(localFilePath);
+  } catch (error) {
+    console.log('ファイル送信でエラーが発生しました', error);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、見つかんないわ`, roomId);
+  }
+}
+
 module.exports = {
     sendFile,
     Lolijiho,
     omakasendFile,
     rrr34,
-    gif
+    gif,
+    waifu
 };

@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const waifutoken = process.env.waifuapi;
+const waifutoken = process.env.waifuAPI;
 
 async function waifu(pp) {
   try {
@@ -10,7 +10,7 @@ async function waifu(pp) {
         Authorization: waifutoken,
       },
     });
-    if (response.data.response) {
+    if (response.data) {
       return response.data;
     } else {
       return 'error';
