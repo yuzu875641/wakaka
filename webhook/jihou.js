@@ -49,6 +49,10 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
   await sendfile.omakasendFile(body, message, messageId, roomId, accountId);
 }
 
+async function gif(body, message, messageId, roomId, accountId) {
+  await sendfile.gif(body, message, messageId, roomId, accountId);
+}
+
 async function rimage(body, message, messageId, roomId, accountId) {
     const allowedRoomIds = [382774811, 383920733, 366961386, 384781317, 379850565];
     if (!allowedRoomIds.includes(roomId)) {
@@ -67,5 +71,6 @@ module.exports = {
     jihou,
     jihoum,
     rimage,
+    gif,
     omakasendFile
 };

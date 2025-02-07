@@ -2,7 +2,7 @@ const axios = require('axios');
 
 const kawaiitoken = process.env.kawaiiapi;
 
-async function kawaiigif(pp) {
+async function gif(pp) {
   try {
     const url = `https://kawaii.red/api/gif/${pp}?token=${kawaiitoken}`;
     const response = await axios.get(url);
@@ -19,5 +19,5 @@ async function kawaiigif(pp) {
 }
 
 module.exports = {
-    kawaiigif
+    gif
 };

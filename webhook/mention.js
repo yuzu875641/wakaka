@@ -35,7 +35,8 @@ const commands = {
   "ggimage": jouchowakame.ggimageAI,
   "時報": jihouchan.jihoum,
   "image": jihouchan.omakasendFile,
-  "harusame": jihouchan.rimage
+  "harusame": jihouchan.rimage,
+  "gif": jihouchan.gif
 };
 
 //コマンド
