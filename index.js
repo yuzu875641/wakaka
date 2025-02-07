@@ -40,11 +40,11 @@ app.get('/', (req, res) => {
 });
 
 app.post("/webhook", (req, res) => {
-  mentionWebhook.mentionWebhook(req, res)
+  mentionWebhook.mentionWebhook(req, res);
 });
 
 app.post("/getchat", (req, res) => {
-  getchat(req, res)
+  getchat(req, res);
 });
 
 app.get('/pp', (req, res) => {
@@ -52,14 +52,14 @@ app.get('/pp', (req, res) => {
 });          
 
 app.all("/generate", (req, res) => {
-  makeitaquote(req, res)
+  makeitaquote(req, res);
 });
 
 app.post("/jiho", (req, res) => {
   console.log("wakame")
-  wakajiho.jihou(req, res)
+  wakajiho.jihou(req, res);
 });
 
 app.post("/jihowebhook", (req, res) => {
-  wakajihohook.mentionWebhook(req, res)
+  wakajihohook.mentionWebhook(req, res);
 });
