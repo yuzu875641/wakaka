@@ -306,6 +306,31 @@ async function waifu(body, message, messageId, roomId, accountId) {
     const age = info.age;
     const se = info.gender;
     
+    const pnprompt = `次のキャラクターについて`;
+    const teresponse = await axios.post(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
+      {
+        contents: [
+          {
+            parts: [
+              {
+                text: pnprompt,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const responseContent = teresponse.data.candidates[0].content;
+    let responseParts = responseContent.parts.map((part) => part.text).join("\n");
+    responseParts = responseParts.replace(/\*/g, "");
+    
     const response = await axios.get(image, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
     
