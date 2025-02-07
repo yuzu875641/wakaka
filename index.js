@@ -39,11 +39,14 @@ app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });
 
+
+const Your = process.env.waifuAPI;
 app.get("/tpv", async (req, res) => {
   try {
+    const url = "https://waifu.it/api/v4/waifu";
     const response = await axios.get(url, {
       headers: {
-        Authorization: "Your-API-Token", // 自分のAPIトークンに置き換えてください
+        Authorization: Your, // 自分のAPIトークンに置き換えてください
       },
     });
     res.json(response.data); // 取得したデータをクライアントに返す

@@ -299,9 +299,13 @@ async function waifu(body, message, messageId, roomId, accountId) {
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
     
     const info = await reqwaifu.waifu("waifu");
-    console.log(info);
     
-    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    const name = info.name.userPreferred;
+    const image = info.image.large;
+    const des = 
+    
+    
+    const response = await axios.get(image, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
     
     if (!fs.existsSync(outputDir)) {
