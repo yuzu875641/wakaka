@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const kawaiitoken = process.env.kawaiiapi;
+const kawaiitoken = process.env.kawaiiAPI;
 
 async function gif(pp) {
   try {
