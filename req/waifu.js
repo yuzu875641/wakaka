@@ -11,8 +11,7 @@ async function waifu(pp) {
       },
     });
     if (response.data.response) {
-      const imageUrl = response.data.response;
-      return imageUrl;
+      return response.data;
     } else {
       return 'error';
     }
