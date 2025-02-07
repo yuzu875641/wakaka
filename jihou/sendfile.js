@@ -306,7 +306,9 @@ async function waifu(body, message, messageId, roomId, accountId) {
     const age = info.age;
     const se = info.gender;
     
-    const pnprompt = `次のキャラクターについて`;
+    console.log(name);
+    console.log(des);
+    const pnprompt = `次のアニメまたは漫画のキャラクターについて簡単にまとめる文章を作って。既存のネット情報を使っても構いません。「${name}」{$des}`;
     const teresponse = await axios.post(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
       {
@@ -341,7 +343,7 @@ async function waifu(body, message, messageId, roomId, accountId) {
     fs.writeFileSync(localFilePath, imageBuffer);
     
     const formData = new FormData();
-    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+    formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${responseParts}`);
     formData.append('file', fs.createReadStream(localFilePath));
 
     const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
