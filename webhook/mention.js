@@ -4,6 +4,7 @@
 
 const sccheck = require('../suisho/sccheck');
 const messageedit = require('../suisho/message');
+const filefile = require('../suisho/file');
 
 const CWinfoplay = require('../module/CWinfo');
 const wakameAI = require('../module/gemini');
