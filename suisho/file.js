@@ -21,23 +21,28 @@ async function sendFile(roomId, url, filename, accountId, messageId) {
   try {
     const outputDir = path.join(__dirname, '..', 'image');
     if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
+      fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${filename}.png`);
+    const localFilePath = path.join(outputDir, `${roomId}-${filename}.jpeg`);
 
-    const writer = fs.createWriteStream(localFilePath);
     const response = await axios({
       method: 'get',
       url: url,
-      responseType: 'stream',
+      responseType: 'arraybuffer',
+      maxContentLength: 4 * 1024 * 1024,
     });
-    response.data.pipe(writer);
-
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-    });
+    const imageBuffer = response.data;
+    
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    
+    const bufferjpeg = await sharp(imageBuffer)
+      .jpeg({ quality: 90 })
+      .toBuffer();
+    
+    fs.writeFileSync(localFilePath, bufferjpeg);
 
     const formData = new FormData();
     formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
@@ -53,7 +58,13 @@ async function sendFile(roomId, url, filename, accountId, messageId) {
 
     fs.unlinkSync(localFilePath);
   } catch (error) {
-    console.error('ファイル送信でエラーが発生しました');
+    if (error.response && error.response.status === 413) {
+      console.error('エラー: データサイズが5MBを超えています。取得を中止しました。');
+      await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n画像サイズが大きすぎます。`, roomId);
+    } else {
+      console.error('ファイル送信でエラーが発生しました:', error.message);
+      await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラー、あらら。`, roomId);
+    }
   }
 }
 
