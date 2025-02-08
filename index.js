@@ -39,6 +39,13 @@ app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });
 
+const doujin = require('./req/doujin');
+
+app.get('/op', async (req, res) => {
+  const a = await doujin.search("ぷよ");
+  res.json(a);
+});
+
 app.post("/webhook", (req, res) => {
   mentionWebhook.mentionWebhook(req, res);
 });
