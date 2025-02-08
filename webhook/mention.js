@@ -4,7 +4,6 @@
 
 const sccheck = require('../suisho/sccheck');
 const messageedit = require('../suisho/message');
-const filefile = require('../suisho/file');
 
 const CWinfoplay = require('../module/CWinfo');
 const wakameAI = require('../module/gemini');
@@ -13,6 +12,8 @@ const wakamemiaq = require('../module/miaq');
 const omikuji = require('../module/omikuji');
 const wakameSetUp = require('../module/setup');
 const wakametube = require('../module/wakametube');
+
+const urlFile = require('../module/plus/file');
 
 const jihouchan = require('../webhook/jihou');
 
@@ -30,6 +31,7 @@ const commands = {
   "roominfo": CWinfoplay.Roominfo,
   "roominfos": CWinfoplay.Roominfos,
   "roomicon": CWinfoplay.Roomicon,
+  "file": urlFile.file,
   "htmlget": jouchowakame.htmlget,
   "shotget": jouchowakame.shotget,
   "imageAI": jouchowakame.imageAI,
