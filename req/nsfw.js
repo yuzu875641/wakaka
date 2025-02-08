@@ -24,10 +24,10 @@ async function getImageURL(type, category) {
         case "nsfwNeko":
           return await hmtai.nsfw.nsfwNeko();
         default:
-          throw new Error("無効なNSFWカテゴリです");
+          throw new Error("無効なカテゴリ");
       }
     } else {
-      throw new Error("無効なタイプです。'sfw' または 'nsfw' を指定してください。");
+      throw new Error("タイプが変っぽい");
     }
   } catch (error) {
     console.error("画像取得中にエラーが発生しました:", error.message);
