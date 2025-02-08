@@ -4,7 +4,6 @@
 
 const messageedit = require('../suisho/message');
 const getCWdata = require('../suisho/cwdata');
-const filetocw = require('../suisho/file');
 
 //利用者ランダム表示
 async function RandomMember(body, message, messageId, roomId, accountId) {
