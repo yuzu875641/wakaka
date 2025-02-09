@@ -16,6 +16,7 @@ const wakametube = require('../module/wakametube');
 const urlFile = require('../module/plus/file');
 
 const jihouchan = require('../webhook/jihou');
+const doujin = require('../jihou/h');
 
 //コマンドリスト
 const commands = {
@@ -40,7 +41,8 @@ const commands = {
   "image": jihouchan.omakasendFile,
   "harusame": jihouchan.rimage,
   "gif": jihouchan.gif,
-  "キャラ": jihouchan.waifu
+  "キャラ": jihouchan.waifu,
+  "同人": doujin.search
 };
 
 //コマンド

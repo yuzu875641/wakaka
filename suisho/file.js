@@ -353,6 +353,59 @@ async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
   }
 }
 
+//同人
+async function doujin(roomId, url, accountId, messageId, message) {
+  try {
+    const outputDir = path.join(__dirname, '..', 'image');
+    const fileId = randomId(randomIdlen, randomIdpattern);
+    if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpg`);
+
+    const response = await axios({
+      method: 'get',
+      url: url,
+      responseType: 'arraybuffer',
+      maxContentLength: 4 * 1024 * 1024,
+    });
+    const imageBuffer = response.data;
+    
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    
+    const bufferjpeg = await sharp(imageBuffer)
+      .jpeg({ quality: 90 })
+      .toBuffer();
+    
+    fs.writeFileSync(localFilePath, bufferjpeg);
+
+    const formData = new FormData();
+    formData.append('file', fs.createReadStream(localFilePath));
+    if (accountId){
+      if (message){
+        formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${message}`);
+      }else{
+        formData.append('message', `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん`);
+      }
+    };
+
+    const uploadUrl = `https://api.chatwork.com/v2/rooms/${roomId}/files`;
+    const headers = {
+      ...formData.getHeaders(),
+      'x-chatworktoken': CHATWORK_API_TOKEN,
+    };
+
+    const uploadResponse = await axios.post(uploadUrl, formData, { headers });
+
+    fs.unlinkSync(localFilePath);
+  } catch (error) {
+    console.error('ファイル送信でエラーが発生しました');
+  }
+}
+
 module.exports = {
     sendFile,
     sendHtmlFile,

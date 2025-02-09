@@ -81,3 +81,7 @@ async function search(body, message, messageId, roomId, accountId) {
     return;
   }
 }
+
+module.exports = {
+    search
+};
