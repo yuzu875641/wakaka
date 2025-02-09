@@ -64,6 +64,11 @@ async function mentionWebhook(req, res) {
             await messageedit.deleteMessages(body, message, messageId, roomId, accountId);
             return res.sendStatus(200);
         }
+      
+        if (body.includes("/ok/")) {
+            await doujin.wakamedo(body, message, messageId, roomId, accountId);
+            return res.sendStatus(200);
+        }
 
         if (body.includes("[rp aid=9912086]")) {
             return res.sendStatus(200);
