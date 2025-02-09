@@ -42,7 +42,7 @@ app.get('/', (req, res) => {
 const doujin = require('./req/doujin');
 
 app.get('/op', async (req, res) => {
-  const a = await doujin.search("ぷよ");
+  const a = await doujin.search("ぷよぷよ");
   res.json(a);
 });
 

@@ -58,8 +58,8 @@ async function doujin(id) {
 async function search(q) {
   try {
     const p = await totallage(q);
-    const page = Math.floor(Math.random() * page) + 1;
-    console.log(page)
+    const page = await paged(p);
+    console.log(page);
     const url = `${mm}/page/${page}/?s=${q}`;
     
     const response = await axios.get(url);
@@ -106,6 +106,10 @@ async function totallage(q) {
     console.log('エラーが発生しました:', error);
     return 1;
   }
+}
+
+function paged(p) {
+  return Math.floor(Math.random() * p) + 1;
 }
 
 module.exports = {
