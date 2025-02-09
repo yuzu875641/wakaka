@@ -57,7 +57,11 @@ async function doujin(id) {
 
 async function search(q) {
   try {
-    const url = `${mm}/?s=${q}`;
+    const p = await totallage(q);
+    const page = Math.floor(Math.random() * page) + 1;
+    console.log(page)
+    const url = `${mm}/page/${page}/?s=${q}`;
+    
     const response = await axios.get(url);
     
     if (response.data) {
@@ -78,6 +82,29 @@ async function search(q) {
   } catch (error) {
     console.log('エラーが発生しました:', error);
     return 'error';
+  }
+}
+
+async function totallage(q) {
+  try {
+    const response = await axios.get(`${mm}/?s=${q}`);
+
+    if (response.data) {
+      const html = response.data;
+      const $ = cheerio.load(html);
+
+      const pagesText = $('.wp-pagenavi .pages').text().trim();
+      const totalPagesMatch = pagesText.match(/(\d+) \/ (\d+)/);
+
+      const totalPages = totalPagesMatch ? totalPagesMatch[2] : '1';
+
+      return totalPages;
+    } else {
+      return 1;
+    }
+  } catch (error) {
+    console.log('エラーが発生しました:', error);
+    return 1;
   }
 }
 
