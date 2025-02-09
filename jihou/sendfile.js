@@ -19,7 +19,6 @@ const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
-
 async function sendFile(roomId, url) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
