@@ -7,6 +7,7 @@ const axios = require('axios');
 
 const messageedit = require('../suisho/message');
 const fileedit = require('../suisho/file');
+const cwData = require('../suisho/cwdata');
 
 const momo = require('../req/doujin');
 
@@ -82,6 +83,31 @@ async function search(body, message, messageId, roomId, accountId) {
     return;
   }
 }
+
+async function wakamedo(body, message, messageId, roomId, accountId) {
+  try {
+    const djmessageIds = [...message.matchAll(/(?<=to=\d+-)(\d+)/g)].map(match => match[0]);
+    const djmessage = cwData.getChatworkmessage(roomId, djmessageIds);
+    const regex = new RegExp(`${roomId}-(\\d+)-`);
+    const id = djmessage.body.match(regex);
+    
+    if
+    
+    const data = await momo.doujin(id);
+
+    const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors.join(', ') || '不明'}\nサークル: ${data.circle.join(', ') || '不明'}`;
+
+    await sendFile(roomId, `${data.imageUrls[0]}`, accountId, messageId, InfoMessage);
+    for (let i = 1; i < data.imageUrls.length; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      await sendFile(roomId, `${data.imageUrls[i]}`);
+    }
+  } catch (error) {
+    console.log('エラーが発生しました:', error);
+    await messageedit.sendchatwork(roomId, 'エラーが発生しました。');
+  }
+}
+
 
 module.exports = {
     search
