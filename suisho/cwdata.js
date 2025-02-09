@@ -107,8 +107,6 @@ async function getChatworkMember(roomId, accountId) {
 //指定したメッセージを1つ取得
 async function getChatworkmessage(roomId, messageId) {
   try {
-    console.log(roomId)
-    console.log(messageId)
     const response = await axios.get(
       `https://api.chatwork.com/v2/rooms/${roomId}/messages/${messageId}`,
       {

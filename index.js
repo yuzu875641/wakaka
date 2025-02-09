@@ -48,7 +48,7 @@ app.get('/op', async (req, res) => {
 
 const cwinfo = require('./suisho/cwdata');
 app.get('/aaa', async (req, res) => {
-  const a = await cwinfo.getChatworkmessage(383920733, 1940503710803304448);
+  const a = await cwinfo.getChatworkmessage(383920733, "1940503710803304448");
   res.json(a);
 });
 

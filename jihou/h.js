@@ -87,9 +87,8 @@ async function search(body, message, messageId, roomId, accountId) {
 async function wakamedo(body, message, messageId, roomId, accountId) {
   try {
     const djmessageIds = [...body.matchAll(/(?<=to=\d+-)(\d+)/g)].map(match => match[0]);
-    const ddId = await djmessageIds[0];
-    console.log(ddId)
-    const djmessage = cwData.getChatworkmessage(roomId, ddId);
+    const ddId = `${djmessageIds[0]}`;
+    const djmessage = await cwData.getChatworkmessage(roomId, ddId);
     const ms = djmessage.body;
     const regex = new RegExp(`${roomId}-(\\d+)-`);
     const id = ms.match(regex);
@@ -104,7 +103,7 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
       return;
     }
       
-    const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors.join(', ') || '不明'}\nサークル: ${data.circle.join(', ') || '不明'}`;
+    const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors || '不明'}\nサークル: ${data.circle || '不明'}`;
 
     await sendFile(roomId, `${data.imageUrls[0]}`, accountId, messageId, InfoMessage);
     for (let i = 1; i < data.imageUrls.length; i++) {

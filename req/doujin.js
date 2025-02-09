@@ -15,22 +15,28 @@ async function doujin(id) {
       const title = $('h1').text().trim() || 'タイトル不明';
 
       const pages = $('#post-number').text().trim() || 'ページ数不明';
-      const authors = [];
+
+      let authors = '';
       $('#post-tag .post-tag-table').each((i, elem) => {
         const title = $(elem).find('.post-tag-title').text().trim();
         if (title === '作者') {
-          $(elem).find('.post-tags a[rel="tag"]').each((j, authorElem) => {
-            authors.push($(authorElem).text().trim());
-          });
+          authors = $(elem)
+            .find('.post-tags a[rel="tag"]')
+            .map((j, authorElem) => $(authorElem).text().trim())
+            .get()
+            .join(', ');
         }
       });
-      const circle = [];
+
+      let circle = '';
       $('#post-tag .post-tag-table').each((i, elem) => {
         const title = $(elem).find('.post-tag-title').text().trim();
         if (title === 'サークル') {
-          $(elem).find('.post-tags a[rel="tag"]').each((j, circleElem) => {
-            circle.push($(circleElem).text().trim());
-          });
+          circle = $(elem)
+            .find('.post-tags a[rel="tag"]')
+            .map((j, circleElem) => $(circleElem).text().trim())
+            .get()
+            .join(', ');
         }
       });
 
