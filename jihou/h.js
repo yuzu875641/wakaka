@@ -6,6 +6,7 @@ const randomId = require('random-id');
 const axios = require('axios');
 
 const messageedit = require('../suisho/message');
+const fileedit = require('../suisho/file');
 
 const momo = require('../req/doujin');
 
@@ -70,7 +71,7 @@ async function search(body, message, messageId, roomId, accountId) {
       const randomIndex = Math.floor(Math.random() * results.length);
       const selectedItem = results[randomIndex];
 
-      await sendFile(roomId, selectedItem.image, accountId, messageId, selectedItem.title);
+      await fileedit.doujin(roomId, selectedItem.image, accountId, messageId, selectedItem.title);
     } else {
       await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、見つかんないわ`,roomId);
       return;

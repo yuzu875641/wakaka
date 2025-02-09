@@ -356,13 +356,15 @@ async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
 //同人
 async function doujin(roomId, url, accountId, messageId, message) {
   try {
+    const regex = /galleries\/(\d+)\//;
+    const nameId = url.match(regex)[1];
     const outputDir = path.join(__dirname, '..', 'image');
     const fileId = randomId(randomIdlen, randomIdpattern);
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpg`);
+    const localFilePath = path.join(outputDir, `${roomId}-${nameId}-${fileId}.jpeg`);
 
     const response = await axios({
       method: 'get',
@@ -413,5 +415,6 @@ module.exports = {
     sendmiaq,
     sendsiteshotFile,
     generateImageAI,
-    gggenerateImageAI
+    gggenerateImageAI,
+    doujin
 };
