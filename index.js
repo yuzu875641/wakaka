@@ -46,6 +46,12 @@ app.get('/op', async (req, res) => {
   res.json(a);
 });
 
+app.get('/tt/:id', async (req, res) => {
+  const id = req.params.id;
+  const a = await doujin.doujin(id);
+  res.json(a);
+});
+
 app.post("/webhook", (req, res) => {
   mentionWebhook.mentionWebhook(req, res);
 });

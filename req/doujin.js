@@ -1,4 +1,5 @@
 const axios = require('axios');
+const cheerio = require('cheerio');
 
 const mm = "https://momon-ga.com";
 
@@ -9,16 +10,42 @@ async function doujin(id) {
     
     if (response.data) {
       const html = response.data;
+      const $ = cheerio.load(html);
 
-      const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
-      let results = [];
-      let match;
+      const title = $('h1').text().trim() || 'タイトル不明';
 
-      while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2] });
-      }
+      const pages = $('#post-number').text().trim() || 'ページ数不明';
+      const authors = [];
+      $('#post-tag .post-tag-table').each((i, elem) => {
+        const title = $(elem).find('.post-tag-title').text().trim();
+        if (title === '作者') {
+          $(elem).find('.post-tags a[rel="tag"]').each((j, authorElem) => {
+            authors.push($(authorElem).text().trim());
+          });
+        }
+      });
+      const circle = [];
+      $('#post-tag .post-tag-table').each((i, elem) => {
+        const title = $(elem).find('.post-tag-title').text().trim();
+        if (title === 'サークル') {
+          $(elem).find('.post-tags a[rel="tag"]').each((j, circleElem) => {
+            circle.push($(circleElem).text().trim());
+          });
+        }
+      });
 
-      return results;
+      const imageUrls = [];
+      $('#post-hentai img').each((i, img) => {
+        imageUrls.push($(img).attr('src'));
+      });
+
+      return {
+        title,
+        pages,
+        authors,
+        circle,
+        imageUrls
+      };
     } else {
       return 'error';
     }
@@ -55,5 +82,6 @@ async function search(q) {
 }
 
 module.exports = {
-    search
+    search,
+    doujin
 };
