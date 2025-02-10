@@ -63,11 +63,15 @@ async function doujin(id) {
 
 async function search(q) {
   try {
-    
     const p = await totallage(q);
     const page = await paged(p);
     console.log(page);
-    const url = `${mm}/page/${page}/?s=${q}`;
+    let url = `${mm}/page/${page}/?s=${q}`;
+    if(!q){
+      const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
+      const randomIndex = Math.floor(Math.random() * ppurl.length);
+      url = ppurl[randomIndex];
+    }
     
     const response = await axios.get(url);
     
@@ -81,7 +85,7 @@ async function search(q) {
       while ((match = regex.exec(html)) !== null) {
         results.push({ image: match[1], title: match[2] });
       }
-
+      
       return results;
     } else {
       return 'error';
