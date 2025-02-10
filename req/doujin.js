@@ -63,6 +63,7 @@ async function doujin(id) {
 
 async function search(q) {
   try {
+    
     const p = await totallage(q);
     const page = await paged(p);
     console.log(page);
