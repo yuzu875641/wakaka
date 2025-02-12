@@ -21,7 +21,7 @@ class R34Utils {
         }
       
         if (imageUrls.length === 0) {
-            throw new Error("見つからなかった(");
+            throw new Error("見つからなかった");
         }
 
         return imageUrls[Math.floor(Math.random() * imageUrls.length)];

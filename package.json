@@ -14,7 +14,8 @@
     "compression": "^1.7.5",
     "ytsr": "latest",
     "luxon": "^3.5.0",
-    "cheerio": "^1.0.0"
+    "cheerio": "^1.0.0",
+    "crypto": "^1.0.1"
   },
   "narflinger": {
     "basenames": [

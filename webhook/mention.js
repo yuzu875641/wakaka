@@ -2,6 +2,8 @@
 // メンションを受けた際の処理。
 // ============================
 
+const reqcheck = require('../middleware/sign');
+
 const sccheck = require('../suisho/sccheck');
 const messageedit = require('../suisho/message');
 
@@ -53,6 +55,11 @@ function getCommand(body) {
 }
 
 async function mentionWebhook(req, res) {
+  const c = await reqcheck(req);
+  if (c !== "ok") {
+    return res.sendStatus(400);
+  }
+  
     const accountId = req.body.webhook_event.from_account_id;
     const roomId = req.body.webhook_event.room_id;
     const messageId = req.body.webhook_event.message_id;
