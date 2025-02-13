@@ -83,7 +83,7 @@ async function mentionWebhook(req, res) {
 
         if (body.includes("[toall]")) {
             if(roomId === 383920733){
-            await jihouchan.rimage("", "", messageId, roomId, accountId);
+            await jihouchan.omakasendFile("", "", messageId, roomId, accountId);
             }
             return res.sendStatus(200);
         }
