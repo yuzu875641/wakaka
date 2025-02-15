@@ -10,6 +10,7 @@ async function doujin(id) {
     if(id.includes("re")){
         url = `${nya}/fanzine/${id}`
     }
+    console.log(url)
     const response = await axios.get(url);
     
     if (response.data) {
@@ -67,8 +68,8 @@ async function doujin(id) {
 
 async function search(q) {
    let results = [];
-     results.push(await getpagemomo(q));
-     results.push(await getpagenya(q));
+     results.push(...await getpagemomo(q));
+     results.push(...await getpagenya(q));
   
   if (results.length === 0) {
     throw new Error("見つからなかった");

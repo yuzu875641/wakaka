@@ -72,7 +72,7 @@ async function mentionWebhook(req, res) {
             return res.sendStatus(200);
         }
       
-        if (body.includes("/ok/")) {
+        if (body.includes("ok")) {
             await doujin.wakamedo(body, message, messageId, roomId, accountId);
             return res.sendStatus(200);
         }
