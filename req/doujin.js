@@ -182,20 +182,29 @@ async function getpagenya(q) {
     const p = await totallage(`${nya}/?s=${encodeURIComponent(q)}`);
     const page = await paged(p);
     let url = `${nya}/page/${page}/?s=${encodeURIComponent(q)}`;
-    if(!q){
-      const ppurl = ["https://nyahentai.re","https://nyahentai.re/rising"];
+    if (!q) {
+      const ppurl = ["https://nyahentai.re", "https://nyahentai.re/rising"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
     }
     const response = await axios.get(url);
     if (response.data) {
       const html = response.data;
-      const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
+      const $ = cheerio.load(html);
+
       let results = [];
-      let match;
-      while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2], rule: "re" });
-      }
+
+      $('a').each((index, element) => {
+        const imageElement = $(element).find('.post-list-image img');
+        const imageSrc = imageElement.attr('src');
+        const titleElement = $(element).find('span');
+        const title = titleElement.text().trim();
+
+        if (imageSrc && title) {
+          results.push({ image: imageSrc, title: title, rule: "re" });
+        }
+      });
+
       return results;
     } else {
       return [];
