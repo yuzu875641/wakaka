@@ -6,6 +6,7 @@ const nya = "https://nyahentai.re";
 
 async function doujin(id) {
   try {
+    if()
     const url = `${mm}/fanzine/mo${id}`;
     const response = await axios.get(url);
     
@@ -63,38 +64,20 @@ async function doujin(id) {
 }
 
 async function search(q) {
-  try {
-    const p = await totallage(q);
-    const page = await paged(p);
-    let url = `${mm}/page/${page}/?s=${q}`;
-    if(!q){
-      const ppurl = ["https://nyahentai.re","https://nyahentai.re/rising"];
-      const randomIndex = Math.floor(Math.random() * ppurl.length);
-      url = ppurl[randomIndex];
-    }
-    const response = await axios.get(url);
-    if (response.data) {
-      const html = response.data;
-      const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
-      let results = [];
-      let match;
-      while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2] });
-      }
-      return results;
-    } else {
-      return [];
-    }
-  } catch (error) {
-    console.log('エラーが発生しました:', error);
-    return [];
+   let results = [];
+     results.push(await getpagemomo(q));
+     results.push(await getpagenya(q));
+  
+  if (results.length === 0) {
+    throw new Error("見つからなかった");
   }
+   return results;
 }
 
 //ももんが
 async function getpagemomo(q) {
   try {
-    const p = await totallage(q);
+    const p = await totallage(`${mm}/?s=${q}`);
     const page = await paged(p);
     let url = `${mm}/page/${page}/?s=${q}`;
     if(!q){
@@ -109,7 +92,7 @@ async function getpagemomo(q) {
       let results = [];
       let match;
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2], rule: "momo" });
+        results.push({ image: match[1], title: match[2], rule: "mo" });
       }
       return results;
     } else {
@@ -123,7 +106,7 @@ async function getpagemomo(q) {
 //にゃー
 async function getpagenya(q) {
   try {
-    const p = await totallage(q);
+    const p = await totallage(`${nya}/?s=${q}`);
     const page = await paged(p);
     let url = `${nya}/page/${page}/?s=${q}`;
     if(!q){
@@ -138,7 +121,7 @@ async function getpagenya(q) {
       let results = [];
       let match;
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2], rule: "nya" });
+        results.push({ image: match[1], title: match[2], rule: "re" });
       }
       return results;
     } else {

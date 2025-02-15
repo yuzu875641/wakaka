@@ -354,7 +354,7 @@ async function gggenerateImageAI(roomId, prompt, accountId, messageId) {
 }
 
 //同人
-async function doujin(roomId, url, accountId, messageId, message) {
+async function doujin(roomId, url, accountId, messageId, message, rule) {
   try {
     const regex = /galleries\/(\d+)\//;
     const nameId = url.match(regex)[1];
@@ -364,7 +364,7 @@ async function doujin(roomId, url, accountId, messageId, message) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${nameId}-${fileId}.jpeg`);
+    const localFilePath = path.join(outputDir, `${roomId}-${rule}${nameId}-${fileId}.jpeg`);
 
     const response = await axios({
       method: 'get',

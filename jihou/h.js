@@ -72,7 +72,7 @@ async function search(body, message, messageId, roomId, accountId) {
       const randomIndex = Math.floor(Math.random() * results.length);
       const selectedItem = results[randomIndex];
 
-      await fileedit.doujin(roomId, selectedItem.image, accountId, messageId, selectedItem.title);
+      await fileedit.doujin(roomId, selectedItem.image, accountId, messageId, selectedItem.title, selectedItem.rule);
     } else {
       await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、見つかんないわ`,roomId);
       return;
@@ -98,7 +98,6 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     }
     
     const data = await momo.doujin(id[1]);
-    console.log(data)
     
     if(!data){
       return;
