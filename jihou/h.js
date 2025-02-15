@@ -94,9 +94,15 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     if(!id){
       return;
     }
-    console.log(id);
-    const data = await momo.doujin(id[1]);
-    console.log(data);
+    
+    let data = "";
+    if(id.includes("re")){
+      data = await momo.nyadoujin(id[1]);
+    }
+    if(id.includes("mo")){
+      data = await momo.doujin(id[1]);
+    }
+    
     if(!data){
       return;
     }

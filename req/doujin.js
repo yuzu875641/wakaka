@@ -7,10 +7,6 @@ const nya = "https://nyahentai.re";
 async function doujin(id) {
   try {
     let url = `${mm}/fanzine/${id}`;
-    if(id.includes("re")){
-        url = `${nya}/fanzine/${id}`
-    }
-    console.log(url)
     const response = await axios.get(url);
     
     if (response.data) {
@@ -47,6 +43,65 @@ async function doujin(id) {
 
       const imageUrls = [];
       $('#post-hentai img').each((i, img) => {
+        imageUrls.push($(img).attr('src'));
+      });
+
+      return {
+        title,
+        pages,
+        authors,
+        circle,
+        imageUrls
+      };
+    } else {
+      return 'error';
+    }
+  } catch (error) {
+    console.log('エラーが発生しました:', error);
+    return 'error';
+  }
+}
+
+async function nyadoujin(id) {
+  try {
+    console.log(id)
+    let url = `${nya}/fanzine/${id}`;
+    const response = await axios.get(url);
+    
+    if (response.data) {
+      const html = response.data;
+      const $ = cheerio.load(html);
+
+      const title = $('h1').text().trim() || 'タイトル不明';
+
+      const pages = $('#post-number').text().trim() || 'ページ数不明';
+
+      let authors = '';
+      $('#post-tag .post-tag-table').each((i, elem) => {
+        const title = $(elem).find('.post-tag-title').text().trim();
+        if (title === '作者') {
+          authors = $(elem)
+            .find('.post-tags a[rel="tag"]')
+            .map((j, authorElem) => $(authorElem).text().trim())
+            .get()
+            .join(', ');
+        }
+      });
+
+      let circle = '';
+      $('#post-tag .post-tag-table').each((i, elem) => {
+        const title = $(elem).find('.post-tag-title').text().trim();
+        if (title === 'サークル') {
+          circle = $(elem)
+            .find('.post-tags a[rel="tag"]')
+            .map((j, circleElem) => $(circleElem).text().trim())
+            .get()
+            .join(', ');
+        }
+      });
+
+      const imageUrls = [];
+      $('#post-comic img').each((i, img) => {
         imageUrls.push($(img).attr('src'));
       });
 
@@ -179,5 +234,6 @@ function paged(p) {
 
 module.exports = {
     search,
-    doujin
+    doujin,
+    nyadoujin
 };
