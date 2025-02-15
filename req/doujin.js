@@ -138,6 +138,7 @@ async function search(q) {
   
   if (results.length === 0) {
     throw new Error("見つからなかった");
+    return;
   }
    return results;
   } catch(error){
@@ -149,9 +150,9 @@ async function search(q) {
 //ももんが
 async function getpagemomo(q) {
   try {
-    const p = await totallage(`${mm}/?s=${q}`);
+    const p = await totallage(`${mm}/?s=${encodeURIComponent(q)}`);
     const page = await paged(p);
-    let url = `${mm}/page/${page}/?s=${q}`;
+    let url = `${mm}/page/${page}/?s=${encodeURIComponent(q)}`;
     if(!q){
       const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
@@ -178,9 +179,9 @@ async function getpagemomo(q) {
 //にゃー
 async function getpagenya(q) {
   try {
-    const p = await totallage(`${nya}/?s=${q}`);
+    const p = await totallage(`${nya}/?s=${encodeURIComponent(q)}`);
     const page = await paged(p);
-    let url = `${nya}/page/${page}/?s=${q}`;
+    let url = `${nya}/page/${page}/?s=${encodeURIComponent(q)}`;
     if(!q){
       const ppurl = ["https://nyahentai.re","https://nyahentai.re/rising"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);

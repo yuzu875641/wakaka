@@ -96,10 +96,10 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     }
     
     let data = "";
-    if(id.includes("re")){
+    if(id[1].includes("re")){
       data = await momo.nyadoujin(id[1]);
     }
-    if(id.includes("mo")){
+    if(id[1].includes("mo")){
       data = await momo.doujin(id[1]);
     }
     
