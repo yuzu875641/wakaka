@@ -6,8 +6,10 @@ const nya = "https://nyahentai.re";
 
 async function doujin(id) {
   try {
-    if()
-    const url = `${mm}/fanzine/mo${id}`;
+    let url = `${mm}/fanzine/${id}`;
+    if(id.includes("re")){
+        url = `${nya}/fanzine/${id}`
+    }
     const response = await axios.get(url);
     
     if (response.data) {

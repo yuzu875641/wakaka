@@ -404,7 +404,7 @@ async function doujin(roomId, url, accountId, messageId, message, rule) {
 
     fs.unlinkSync(localFilePath);
   } catch (error) {
-    console.error('ファイル送信でエラーが発生しました');
+    console.error('ファイル送信でエラーが発生しました', error);
   }
 }
 
