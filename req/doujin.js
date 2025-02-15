@@ -67,6 +67,11 @@ async function doujin(id) {
 }
 
 async function search(q) {
+  try{
+   if(!q){
+     let result = await getpagemomo(q);
+     return result;
+   }
    let results = [];
      results.push(...await getpagemomo(q));
      results.push(...await getpagenya(q));
@@ -75,6 +80,10 @@ async function search(q) {
     throw new Error("見つからなかった");
   }
    return results;
+  } catch(error){
+    console.log(error);
+    return;
+  }
 }
 
 //ももんが
