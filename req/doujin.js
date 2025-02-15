@@ -2,6 +2,7 @@ const axios = require('axios');
 const cheerio = require('cheerio');
 
 const mm = "https://momon-ga.com";
+const nya = "https://nyahentai.re";
 
 async function doujin(id) {
   try {
