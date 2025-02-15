@@ -72,9 +72,14 @@ async function search(q) {
      let result = await getpagemomo(q);
      return result;
    }
-   let results = [];
-     results.push(...await getpagemomo(q));
-     results.push(...await getpagenya(q));
+  const [momoResults, nyaResults] = await Promise.all([
+      getpagemomo(q),
+      getpagenya(q)
+  ]);
+
+  let results = [];
+    results.push(...momoResults);
+    results.push(...nyaResults);
   
   if (results.length === 0) {
     throw new Error("見つからなかった");
