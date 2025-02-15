@@ -66,34 +66,87 @@ async function search(q) {
   try {
     const p = await totallage(q);
     const page = await paged(p);
-    console.log(page);
+    let url = `${mm}/page/${page}/?s=${q}`;
+    if(!q){
+      const ppurl = ["https://nyahentai.re","https://nyahentai.re/rising"];
+      const randomIndex = Math.floor(Math.random() * ppurl.length);
+      url = ppurl[randomIndex];
+    }
+    const response = await axios.get(url);
+    if (response.data) {
+      const html = response.data;
+      const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
+      let results = [];
+      let match;
+      while ((match = regex.exec(html)) !== null) {
+        results.push({ image: `mo${match[1]}`, title: match[2] });
+      }
+      return results;
+    } else {
+      return [];
+    }
+  } catch (error) {
+    console.log('エラーが発生しました:', error);
+    return [];
+  }
+}
+
+//ももんが
+async function getpagemomo(q) {
+  try {
+    const p = await totallage(q);
+    const page = await paged(p);
     let url = `${mm}/page/${page}/?s=${q}`;
     if(!q){
       const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
     }
-    
     const response = await axios.get(url);
-    
     if (response.data) {
       const html = response.data;
-
       const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
       let results = [];
       let match;
-
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: match[1], title: match[2] });
+        results.push({ image: `mo${match[1]}`, title: match[2] });
       }
-      
       return results;
     } else {
-      return 'error';
+      return [];
     }
   } catch (error) {
     console.log('エラーが発生しました:', error);
-    return 'error';
+    return [];
+  }
+}
+//にゃー
+async function getpagenya(q) {
+  try {
+    const p = await totallage(q);
+    const page = await paged(p);
+    let url = `${nya}/page/${page}/?s=${q}`;
+    if(!q){
+      const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
+      const randomIndex = Math.floor(Math.random() * ppurl.length);
+      url = ppurl[randomIndex];
+    }
+    const response = await axios.get(url);
+    if (response.data) {
+      const html = response.data;
+      const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
+      let results = [];
+      let match;
+      while ((match = regex.exec(html)) !== null) {
+        results.push({ image: `mo${match[1]}`, title: match[2] });
+      }
+      return results;
+    } else {
+      return [];
+    }
+  } catch (error) {
+    console.log('エラーが発生しました:', error);
+    return [];
   }
 }
 
