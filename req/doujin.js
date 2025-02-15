@@ -79,7 +79,7 @@ async function search(q) {
       let results = [];
       let match;
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: `mo${match[1]}`, title: match[2] });
+        results.push({ image: match[1], title: match[2] });
       }
       return results;
     } else {
@@ -109,7 +109,7 @@ async function getpagemomo(q) {
       let results = [];
       let match;
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: `mo${match[1]}`, title: match[2] });
+        results.push({ image: match[1], title: match[2], rule: "momo" });
       }
       return results;
     } else {
@@ -127,7 +127,7 @@ async function getpagenya(q) {
     const page = await paged(p);
     let url = `${nya}/page/${page}/?s=${q}`;
     if(!q){
-      const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
+      const ppurl = ["https://nyahentai.re","https://nyahentai.re/rising"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
     }
@@ -138,7 +138,7 @@ async function getpagenya(q) {
       let results = [];
       let match;
       while ((match = regex.exec(html)) !== null) {
-        results.push({ image: `mo${match[1]}`, title: match[2] });
+        results.push({ image: match[1], title: match[2], rule: "nya" });
       }
       return results;
     } else {
@@ -150,9 +150,9 @@ async function getpagenya(q) {
   }
 }
 
-async function totallage(q) {
+async function totallage(url) {
   try {
-    const response = await axios.get(`${mm}/?s=${q}`);
+    const response = await axios.get(url);
 
     if (response.data) {
       const html = response.data;
