@@ -179,6 +179,7 @@ async function isUserAdmin(accountId, roomId) {
 }
 
 //ルーム一覧
+const baibair = [382623217];
 async function getChatworkRoomlist() {
   try {
     const response = await axios.get(
@@ -190,7 +191,9 @@ async function getChatworkRoomlist() {
       }
     );
     const list = response.data;
-    const roomlist = list.filter(item => item.type !== 'direct');
+    const roomlist = list.filter(item =>
+      item.type !== 'direct' && !baibair.includes(item.room_id)
+    );
     return roomlist;
   } catch (error) {
     console.error(
