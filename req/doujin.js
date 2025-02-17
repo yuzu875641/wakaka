@@ -158,7 +158,7 @@ async function getpagemomo(q) {
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
     }
-    const response = await axios.get(url);
+    const response = await axios.get(url, {timeout: 5000});
     if (response.data) {
       const html = response.data;
       const regex = /<img src="([^"]+)"[^>]*alt="([^"]+)"/g;
@@ -187,7 +187,7 @@ async function getpagenya(q) {
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
     }
-    const response = await axios.get(url);
+    const response = await axios.get(url, {timeout: 5000});
     if (response.data) {
       const html = response.data;
       const $ = cheerio.load(html);

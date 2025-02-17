@@ -51,7 +51,7 @@ class R34Utils {
   
     async getImageURLFromJson(url) {
        try {
-           const response = await axios.get(url);
+           const response = await axios.get(url, {timeout: 5000});
            const responseBody = response.data;
 
            const imageUrls = responseBody.data.map(item => item.urls.original);
