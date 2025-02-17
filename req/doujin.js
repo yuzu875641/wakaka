@@ -7,7 +7,7 @@ const nya = "https://nyahentai.re";
 async function doujin(id) {
   try {
     let url = `${mm}/fanzine/${id}`;
-    const response = await axios.get(url);
+    const response = await axios.get(url, {timeout: 5000});
     
     if (response.data) {
       const html = response.data;
@@ -66,7 +66,7 @@ async function nyadoujin(id) {
   try {
     console.log(id)
     let url = `${nya}/fanzine/${id}`;
-    const response = await axios.get(url);
+    const response = await axios.get(url, {timeout: 5000});
     
     if (response.data) {
       const html = response.data;
