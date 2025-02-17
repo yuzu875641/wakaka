@@ -178,6 +178,29 @@ async function isUserAdmin(accountId, roomId) {
   }
 }
 
+//ルーム一覧
+async function getChatworkRoomlist() {
+  try {
+    const response = await axios.get(
+      `https://api.chatwork.com/v2/rooms`,
+      {
+        headers: {
+          "X-ChatWorkToken": CHATWORK_API_TOKEN,
+        },
+      }
+    );
+
+    const list = response.data;
+    return list;
+  } catch (error) {
+    console.error(
+      "ルーム一覧を取得できなかった！:",
+      error.response?.data || error.message
+    );
+    return;
+  }
+}
+
 module.exports = {
     getChatworkRoom,
     getChatworkRoomlink,
