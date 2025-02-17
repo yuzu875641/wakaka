@@ -132,9 +132,9 @@ async function topNeo(body, message, messageId, roomId, accountId) {
 
   const top8Diffs = messageDiffs.slice(0, 8);
 
-  let chatworkMessage = '[info][title]メッセージ数ランキング[/title]\n';
+  let chatworkMessage = '[info][title]メッセージ数ランキング[/title]';
   top8Diffs.forEach((item, index) => {
-    chatworkMessage += `[info][title]${index + 1}位:[/title]${item.name}\n(ID: ${item.room_id}) - ${item.diff}コメ[/info]`;
+    chatworkMessage += `[download:1681682877]${index + 1}位[/download] ${item.name}\n(ID: ${item.room_id}) - ${item.diff}コメ。[hr]`;
   });
 
   await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
