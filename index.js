@@ -39,26 +39,6 @@ app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
 });
 
-const doujin = require('./req/doujin');
-
-app.get('/op', async (req, res) => {
-  const a = await doujin.search("ぷよぷよ");
-  res.json(a);
-});
-
-const cwinfo = require('./suisho/cwdata');
-app.get('/aaa', async (req, res) => {
-  const a = await cwinfo.getChatworkmessage(383920733, "1940503710803304448");
-  res.json(a);
-});
-
-
-app.get('/tt/:id', async (req, res) => {
-  const id = req.params.id;
-  const a = await doujin.doujin(id);
-  res.json(a);
-});
-
 app.post("/webhook", (req, res) => {
   mentionWebhook.mentionWebhook(req, res);
 });
