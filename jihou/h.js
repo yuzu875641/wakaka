@@ -25,7 +25,7 @@ async function sendFile(roomId, url, filename,  accountId, messageId, message) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpg`);
+    const localFilePath = path.join(outputDir, `${filename}ページ-${roomId}-${fileId}.jpg`);
 
     const writer = fs.createWriteStream(localFilePath);
     const response = await axios({
