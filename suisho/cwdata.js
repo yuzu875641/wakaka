@@ -189,9 +189,9 @@ async function getChatworkRoomlist() {
         },
       }
     );
-
     const list = response.data;
-    return list;
+    const roomlist = list.filter(item => item.type !== 'direct');
+    return roomlist;
   } catch (error) {
     console.error(
       "ルーム一覧を取得できなかった！:",
@@ -210,5 +210,6 @@ module.exports = {
     getChatworkmessage,
     msLogsLow,
     msLogsMax,
-    isUserAdmin
+    isUserAdmin,
+    getChatworkRoomlist
 };
