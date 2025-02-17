@@ -19,6 +19,7 @@ const urlFile = require('../module/plus/file');
 
 const jihouchan = require('../webhook/jihou');
 const doujin = require('../jihou/h');
+const ranking = require('../jihou/tops');
 
 //コマンドリスト
 const commands = {
@@ -44,7 +45,8 @@ const commands = {
   "harusame": jihouchan.rimage,
   "gif": jihouchan.gif,
   "キャラ": jihouchan.waifu,
-  "同人": doujin.search
+  "同人": doujin.search,
+  "tops": ranking.topNeo
 };
 
 //コマンド

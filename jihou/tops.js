@@ -56,7 +56,6 @@ async function gget(num) {
     .order('id', { ascending: false })
     .offset(num)
     .limit(1);
-  console.log(data);
   return data;
 }
 
@@ -67,7 +66,7 @@ function calculateMessageDiffs(supabaseData, chatworkRoomlist) {
 
   const latestSupabaseList = JSON.parse(JSON.stringify(supabaseData[0].list));
   const diffs = [];
-  console.log(latestSupabaseList)
+  
   chatworkRoomlist.forEach(room => {
     const room_id = room.room_id;
     const chatworkMessageNum = room.message_num;
@@ -111,14 +110,39 @@ async function top(roomId) {
   top8Diffs.forEach((item, index) => {
     chatworkMessage += `${index + 1}位: ${item.name} (ID: ${item.room_id}) - ${item.diff}コメ\n`;
   });
-  chatworkMessage += '[/info]';
 
-  await messageedit.sendchatwork(`${chatworkMessage}`, roomId);
+  await messageedit.sendchatwork(`${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
 }
 
+async function topNeo(body, message, messageId, roomId, accountId) {
+  const supabaseData = await get();
+  const chatworkRoomlist = await getCWdata.getChatworkRoomlist();
+
+  if (!supabaseData || !chatworkRoomlist) {
+    console.warn('SupabaseまたはChatWorkデータの取得に失敗しました。');
+    return;
+  }
+
+  const messageDiffs = calculateMessageDiffs(supabaseData, chatworkRoomlist);
+
+  if (!messageDiffs.length) {
+    console.log('message_numのデータが見つかりません。');
+    return;
+  }
+
+  const top8Diffs = messageDiffs.slice(0, 8);
+
+  let chatworkMessage = '[info][title]メッセージ数ランキング[/title]\n';
+  top8Diffs.forEach((item, index) => {
+    chatworkMessage += `${index + 1}位: ${item.name} (ID: ${item.room_id}) - ${item.diff}コメ\n`;
+  });
+
+  await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
+}
 module.exports = {
     save,
     get,
     gget,
-    top
+    top,
+    topNeo
 };
