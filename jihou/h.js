@@ -17,7 +17,7 @@ var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
 //ファイル送信
-async function sendFile(roomId, url, accountId, messageId, message) {
+async function sendFile(roomId, url, filename,  accountId, messageId, message) {
   try {
     const outputDir = path.join(__dirname, '..', 'image');
     const fileId = randomId(randomIdlen, randomIdpattern);
@@ -90,11 +90,11 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     const ms = djmessage.body;
     const regex = new RegExp(`${roomId}-([a-zA-Z0-9]+)-`);
     const id = ms.match(regex);
-    
+    console.log("data");
     if(!id){
       return;
     }
-    
+    console.log(id);
     let data = "";
     if(id[1].includes("re")){
       data = await momo.nyadoujin(id[1]);
@@ -106,13 +106,13 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     if(!data){
       return;
     }
-      
+    console.log(data);
     const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors || '不明'}\nサークル: ${data.circle || '不明'}`;
     
-    await sendFile(roomId, `${data.imageUrls[0]}`, accountId, messageId, InfoMessage);
+    await sendFile(roomId, `${data.imageUrls[0]}`, 1, accountId, messageId, InfoMessage);
     for (let i = 1; i < data.imageUrls.length; i++) {
       await new Promise(resolve => setTimeout(resolve, 5000));
-      await sendFile(roomId, `${data.imageUrls[i]}`);
+      await sendFile(roomId, `${data.imageUrls[i]}`, i);
     }
   } catch (error) {
     console.log('エラーが発生しました:', error);
