@@ -217,7 +217,7 @@ async function getpagenya(q) {
 
 async function totallage(url) {
   try {
-    const response = await axios.get(url);
+    const response = await axios.get(url, {timeout: 5000});
 
     if (response.data) {
       const html = response.data;
