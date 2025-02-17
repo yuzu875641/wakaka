@@ -8,3 +8,16 @@ const supabaseKey = process.env.SUPABASE_KEY;
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
+async function welcomesave() {
+  
+  const { data, error } = await supabase
+    .from('tops')
+    .insert([
+      { roomId: roomId,
+        welcomems: wlMessage,
+      }
+  ]);
+   
+
+  return;
+}
