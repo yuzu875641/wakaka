@@ -10,12 +10,11 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function save() {
+  try{
   const japanTime = DateTime.now().setZone('Asia/Tokyo');
   const today = japanTime.toFormat('yyyy-MM-dd');
   const timeh = japanTime.toFormat('H');
-  
   const list = await getCWdata.getChatworkRoomlist();
-  
   const { data, error } = await supabase
     .from('tops')
     .insert([
@@ -24,6 +23,19 @@ async function save() {
         day: today,
       }
   ]);
-
   return;
+  } catch(error){
+    console.log(error);
+    return;
+  }
+}
+
+async function get() {
+  const { data, error } = await supabase
+    .from('tops')
+    .select('list, time, day')
+    .order('id', { ascending: false })
+    .limit(1);
+  console.log(data);
+  return data;
 }
