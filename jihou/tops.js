@@ -65,7 +65,8 @@ function calculateMessageDiffs(supabaseData, chatworkRoomlist) {
     return [];
   }
 
-  const latestSupabaseList = JSON.parse(supabaseData[0].list); // SupabaseのlistはJSON文字列と仮定
+  const llist = JSON.stringify()
+  const latestSupabaseList = JSON.parse(supabaseData[0].list);
   const diffs = [];
 
   chatworkRoomlist.forEach(room => {

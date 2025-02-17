@@ -21,8 +21,9 @@ const wataame = process.env.wataame || "watawata";
 
 async function jihou(req, res) {
   const Id = req.body.checkId;
-  
+  console.log(Id)
   if (Id === wataame) {
+    console.log("wakame")
     const randomValue = Math.random();
       if (randomValue < 0.1) {
         await sendfile.sendFile(382774811, "https://pic.re/image");
@@ -30,7 +31,11 @@ async function jihou(req, res) {
     return res.sendStatus(200);
   }
   
-  if (Id === ranking) {
+  if (Id === "ranking") {
+    console.log("rank")
+    await ranking.top(383920733);
+    await ranking.save();
+    return res.sendStatus(200);
   }
   
   res.sendStatus(200);
