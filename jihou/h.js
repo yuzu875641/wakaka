@@ -110,7 +110,7 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors || '不明'}\nサークル: ${data.circle || '不明'}`;
     
     await sendFile(roomId, `${data.imageUrls[0]}`, 1, accountId, messageId, InfoMessage);
-    for (var i = 1; i < data.imageUrls.length + 1; i++) {
+    for (var i = 1; i < data.imageUrls.length; i++) {
       await new Promise(resolve => setTimeout(resolve, 5000));
       await sendFile(roomId, `${data.imageUrls[i]}`, i);
     }
