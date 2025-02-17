@@ -31,10 +31,30 @@ async function save() {
 }
 
 async function get() {
+  try {
+    const { data, error } = await supabase
+      .from('tops')
+      .select('list, time, day')
+      .order('id', { ascending: false })
+      .limit(1);
+
+    if (error) {
+      console.error('Supabaseエラー:', error);
+      return null;
+    }
+    return data;
+  } catch (error) {
+    console.error('Supabaseエラー:', error);
+    return null;
+  }
+}
+
+async function gget(num) {
   const { data, error } = await supabase
     .from('tops')
     .select('list, time, day')
     .order('id', { ascending: false })
+    .offset(num)
     .limit(1);
   console.log(data);
   return data;
