@@ -12,12 +12,15 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 async function welcomesave() {
   const japanTime = DateTime.now().setZone('Asia/Tokyo');
   const today = japanTime.toFormat('yyyy-MM-dd');
-  const timenow = japanTime.toFormat('H');
+  const timeh = japanTime.toFormat('H');
+  
+  const listS = await getCWdata.getChatworkRoomlist();
+  const list = 
   
   const { data, error } = await supabase
     .from('tops')
     .insert([
-      { roomId: roomId,
+      { list: roomId,
         welcomems: wlMessage,
       }
   ]);
