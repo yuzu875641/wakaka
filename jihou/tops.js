@@ -65,10 +65,9 @@ function calculateMessageDiffs(supabaseData, chatworkRoomlist) {
     return [];
   }
 
-  const llist = JSON.stringify()
-  const latestSupabaseList = JSON.parse(supabaseData[0].list);
+  const latestSupabaseList = JSON.parse(JSON.stringify(supabaseData[0].list));
   const diffs = [];
-
+  console.log(latestSupabaseList)
   chatworkRoomlist.forEach(room => {
     const room_id = room.room_id;
     const chatworkMessageNum = room.message_num;
@@ -114,7 +113,7 @@ async function top(roomId) {
   });
   chatworkMessage += '[/info]';
 
-  await messageedit.sendchatwork(chatworkMessage, roomId);
+  await messageedit.sendchatwork(`${chatworkMessage}`, roomId);
 }
 
 module.exports = {
