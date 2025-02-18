@@ -33,7 +33,7 @@ async function jihou(req, res) {
   
   if (Id === "ranking") {
     console.log("rank")
-    await ranking.top(383920733);
+    await ranking.top(382774811);
     await ranking.save();
     return res.sendStatus(200);
   }
