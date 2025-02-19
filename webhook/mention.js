@@ -28,6 +28,7 @@ const commands = {
   "ヘルプ": wakameSetUp.wakamehelp,
   "youtube": wakametube.getwakametube,
   "ai": wakameAI.generateGemini,
+  "deepseek": wakameAI.deepseek,
   "miaq": wakamemiaq,
   "おみくじ": omikuji.omikuji,
   "アカウントくじ": omikuji.userkuji,

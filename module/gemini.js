@@ -87,7 +87,25 @@ async function chatwithAI(roomId) {
   }
 }
 
+//DeepSeek
+async function deepseek(body, message, messageId, roomId, accountId) {
+  try {
+    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(message)}?model=deepseek-r1`)
+    const text = res.data;
+    const thinkIndex = text.indexOf('</think>');
+
+    const textt =  text.slice(thinkIndex + '</think>'.length);
+    
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${textt}`, roomId);
+  } catch (error) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラーが発生しました。`, roomId);
+    console.error('エラーが発生しました:', error.response ? error.response.data : error.message);
+    return;
+  }
+}
+
 module.exports = {
     generateGemini,
-    chatwithAI
+    chatwithAI,
+    deepseek
 };
