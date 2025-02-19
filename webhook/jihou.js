@@ -17,22 +17,18 @@ const apiKey = process.env.newskey;
 var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
-const wataame = process.env.wataame || "watawata";
-
 async function jihou(req, res) {
   const Id = req.body.checkId;
   console.log(Id)
-  if (Id === wataame) {
-    console.log("wakame")
+  if (Id === "wataame") {
     const randomValue = Math.random();
-      if (randomValue < 0.5) {
+      if (randomValue < 0.1) {
         await sendfile.sendFile(382774811, "https://pic.re/image");
       }
     return res.sendStatus(200);
   }
   
   if (Id === "ranking") {
-    console.log("rank")
     await ranking.top(382774811);
     await ranking.save();
     return res.sendStatus(200);
