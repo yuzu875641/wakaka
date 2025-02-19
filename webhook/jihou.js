@@ -25,7 +25,7 @@ async function jihou(req, res) {
   if (Id === wataame) {
     console.log("wakame")
     const randomValue = Math.random();
-      if (randomValue < 0.1) {
+      if (randomValue < 0.5) {
         await sendfile.sendFile(382774811, "https://pic.re/image");
       }
     return res.sendStatus(200);
@@ -43,7 +43,7 @@ async function jihou(req, res) {
 
 async function jihoum(body, message, messageId, roomId, accountId) {
   const randomValue = Math.random();
-  if (randomValue < 0.08) {
+  if (randomValue < 0.1) {
     await sendfile.sendFile(roomId, "https://pic.re/image");
     return;
   } else {
