@@ -2,7 +2,7 @@ const { exec } = require('child_process');
 
 const messageedit = require('../suisho/message');
 
-const reAcId = ['10023242, 9700874, '9430470', '9885111', '9454064'];
+const reAcId = [10023242, 9700874, 9430470, 9885111, 9454064];
 
 function restartServer(body, message, messageId, roomId, accountId) {
   console.log(accountId)
