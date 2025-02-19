@@ -114,8 +114,6 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
       await new Promise(resolve => setTimeout(resolve, 5000));
       await sendFile(roomId, `${data.imageUrls[i]}`, i);
     }
-    let ii = data.imageUrls[data.imageUrls.length];
-    await sendFile(roomId, ii, "最後の");
   } catch (error) {
     console.log('エラーが発生しました:', error);
     await messageedit.sendchatwork(roomId, 'エラーが発生しました。');
