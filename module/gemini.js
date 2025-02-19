@@ -90,13 +90,14 @@ async function chatwithAI(roomId) {
 //DeepSeek
 async function deepseek(body, message, messageId, roomId, accountId) {
   try {
-    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(message)}?model=deepseek-r1`)
-    const text = res.data;
-    const thinkIndex = text.indexOf('</think>');
-
-    const textt =  text.slice(thinkIndex + '</think>'.length);
+    const seed = Math.floor(Math.random() * 1000000) + 1;
+    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(message)}?model=deepseek-r1&seed=${seed}`)
+    const text1 = res.data;
+    const thinkIndex = text1.indexOf('</think>');
+    const text2 =  text1.slice(thinkIndex + '</think>'.length);
+    const text = text2.replace(/^[\s\r\n]+/, '');
     
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${textt}`, roomId);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${text}`, roomId);
   } catch (error) {
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラーが発生しました。`, roomId);
     console.error('エラーが発生しました:', error.response ? error.response.data : error.message);
