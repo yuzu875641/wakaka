@@ -22,7 +22,7 @@ async function jihou(req, res) {
   console.log(Id)
   if (Id === "wataame") {
     const randomValue = Math.random();
-      if (randomValue < 0.03) {
+      if (randomValue < 0.02) {
         await sendfile.sendFile(382774811, "https://pic.re/image");
       }
     return res.sendStatus(200);
