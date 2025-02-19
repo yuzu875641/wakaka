@@ -21,6 +21,8 @@ const jihouchan = require('../webhook/jihou');
 const doujin = require('../jihou/h');
 const ranking = require('../jihou/tops');
 
+const restartok = require('../server/restart');
+
 //コマンドリスト
 const commands = {
   "ヘルプ": wakameSetUp.wakamehelp,
@@ -47,7 +49,8 @@ const commands = {
   "キャラ": jihouchan.waifu,
   "同人": doujin.search,
   "tops": ranking.topNeo,
-  "topshack": ranking.topNeoHack
+  "topshack": ranking.topNeoHack,
+  "restart": restartok
 };
 
 //コマンド
