@@ -1,6 +1,15 @@
 const { exec } = require('child_process');
 
-function restartServer() {
+const messageedit = require('../suisho/message');
+
+const reAcId = ['10023242', '9700874', '9430470', '9885111'];
+
+function restartServer(body, message, messageId, roomId, accountId) {
+  if (!reAcId.includes(accountId)) {
+    messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nあなたには、その権限がない`, roomId);
+    return;
+  }
+  
   const Command = 'enable-pnpm';
 
   exec(Command, (error, stdout, stderr) => {
