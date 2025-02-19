@@ -2,9 +2,10 @@ const { exec } = require('child_process');
 
 const messageedit = require('../suisho/message');
 
-const reAcId = ['10023242', '9700874', '9430470', '9885111'];
+const reAcId = ['10023242, 9700874, '9430470', '9885111', '9454064'];
 
 function restartServer(body, message, messageId, roomId, accountId) {
+  console.log(accountId)
   if (!reAcId.includes(accountId)) {
     messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nあなたには、その権限がない`, roomId);
     return;
