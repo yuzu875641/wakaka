@@ -139,10 +139,36 @@ async function topNeo(body, message, messageId, roomId, accountId) {
 
   await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
 }
+async function topNeoHack(body, message, messageId, roomId, accountId) {
+  const supabaseData = await get();
+  const chatworkRoomlist = await getCWdata.getChatworkRoomlist();
+
+  if (!supabaseData || !chatworkRoomlist) {
+    console.warn('SupabaseまたはChatWorkデータの取得に失敗しました。');
+    return;
+  }
+
+  const messageDiffs = calculateMessageDiffs(supabaseData, chatworkRoomlist);
+
+  if (!messageDiffs.length) {
+    console.log('message_numのデータが見つかりません。');
+    return;
+  }
+
+  const top8Diffs = messageDiffs.slice(0, 30);
+
+  let chatworkMessage = '[info][title]メッセージ数ランキング[/title]';
+  top8Diffs.forEach((item, index) => {
+    chatworkMessage += `[download:1681682877]${index + 1}位[/download] ${item.name}\n(ID: ${item.room_id}) - ${item.diff}コメ。[hr]`;
+  });
+
+  await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
+}
 module.exports = {
     save,
     get,
     gget,
     top,
-    topNeo
+    topNeo,
+    topNeoHack
 };

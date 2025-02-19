@@ -46,7 +46,8 @@ const commands = {
   "gif": jihouchan.gif,
   "キャラ": jihouchan.waifu,
   "同人": doujin.search,
-  "tops": ranking.topNeo
+  "tops": ranking.topNeo,
+  "topshack": ranking.topNeoHack
 };
 
 //コマンド
