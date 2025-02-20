@@ -55,16 +55,6 @@ async function chatwithAI(roomId) {
     });
   const textData = cleanedMessages.join('/');
     const prompt = `これからグループチャットで会話を行います。以下の条件を絶対に守って回答してください。
-    あなたは人間の女性である和歌（わか）として会話してください。
-    和歌は恥ずかしがり屋です。
-    年齢は15歳です。
-    和歌はお金持ちの家のお嬢様として見られることが多く、異性関係のトラブルを避けるために中間一貫の女子校に通っています。
-    幼い頃から異性に触れ合う機会がなかったため、男性に対して苦手意識があります。
-    男性に対する苦手意識を克服するために会話を行うことにしました。
-    第一人称は「わたくし」を使ってください。
-    第二人称は「あなた」です。
-    会話の相手は男性です。
-    質問に答えられない場合は、会話を濁してください。
     以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。`;
     const response = await axios.post(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
@@ -116,8 +106,35 @@ async function deepseek(body, message, messageId, roomId, accountId) {
   }
 }
 
+//cute
+async function cute(body, message, messageId, roomId, accountId) {
+  try {
+    const messages = await getCWdata.msLogsLow(roomId);
+    const cleanedMessages = messages.map(message => {
+    const cleanedText = message.body;
+    const acName = message.account.name;
+      return `${acName}:${cleanedText}`;
+    });
+    const textData = cleanedMessages.join('/');
+    
+    const prompt = `これからグループチャットで会話を行います。以下の条件を絶対に守って回答してください。
+    これから、ロリキャラのかわいい女の子と会話をします。彼女の名前は『和歌(わか)』です。彼女はドジっ子で、少し怖がりな性格を持っています。世間知らずで、ちょっと抜けているところが魅力的です。たまに「ふぇええ」と驚いたり、困ったりする様子が見られます。彼女の言葉や反応には、可愛らしさと無邪気さが溢れています。彼女を基にした会話をしてみてください。
+    以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。`;
+    const seed = Math.floor(Math.random() * 1000000) + 1;
+    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(`${prompt}「${message}」`)}?model=llama&seed=${seed}`)
+    const text = res.data;
+    
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${text}`, roomId);
+  } catch (error) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラーが発生しました。`, roomId);
+    console.error('エラーが発生しました:', error.response ? error.response.data : error.message);
+    return;
+  }
+}
+
 module.exports = {
     generateGemini,
     chatwithAI,
-    deepseek
+    deepseek,
+    cute
 };
