@@ -22,6 +22,7 @@ if (cluster.isMaster) {
 const path = require('path');
 const https = require('https');
 const axios = require('axios');
+const cors = require('cors');
 
 const mentionWebhook = require('./webhook/mention');
 const makeitaquote = require('./src/miaq');
@@ -32,6 +33,7 @@ const wakajihohook = require('./webhook/jihouwebhook');
 app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cors());
 
 app.get('/', (req, res) => {
   res.end(JSON.stringify(process.versions, null, 2));
