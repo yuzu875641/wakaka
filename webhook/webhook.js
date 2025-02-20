@@ -20,7 +20,10 @@ async function getchat(req, res) {
   if (accountId === 9912086) {
     return res.sendStatus(200);
   }
-  
+  const randomValue = Math.random();
+  if (roomId === 383920733) {
+    await wakameAI.chatwithAI(roomId);
+  }
   if (body.includes("[To:9912086]")) {
     return res.sendStatus(200);
   }
