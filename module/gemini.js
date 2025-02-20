@@ -118,10 +118,10 @@ async function cute(body, message, messageId, roomId, accountId) {
     const textData = cleanedMessages.join('/');
     
     const prompt = `これからグループチャットで会話を行います。以下の条件を絶対に守って回答してください。
-    あなたは「和歌(わか)」と言う女の子です。意味や文脈は特に気にせず、ランダムな単語やフレーズを繋げて、マルコフ連鎖のようなスタイルにしてください。
+    あなたは「和歌(わか)」と言う男の子です。意味や文脈はあまり気にせず、言葉を覚え始めた子供のようなフレーズを生成して下さい。この子供は争いのような言葉が好きで、レスバにも意欲的です。
     以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。`;
     const seed = Math.floor(Math.random() * 1000000) + 1;
-    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(`${prompt}「${message}」`)}?model=llama&seed=${seed}`)
+    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(`${prompt}「${textData}」`)}?model=llama&seed=${seed}`)
     let text = res.data;
     
     text = text.replace(/\*/g, "");
@@ -137,9 +137,25 @@ async function cute(body, message, messageId, roomId, accountId) {
   }
 }
 
+async function kasu(body, message, messageId, roomId, accountId) {
+  try {
+    const prompt = `次の条件に従って意味不明な文章を生成してください。意味や文脈は特に気にせず、ランダムな単語やフレーズを繋げて、マルコフ連鎖のようなスタイルにしてください。`;
+    const seed = Math.floor(Math.random() * 1000000) + 1;
+    const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(`${prompt}「${message}」`)}?model=llama&seed=${seed}`)
+    let text = res.data;
+    
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${text}`, roomId);
+  } catch (error) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラーが発生しました。`, roomId);
+    console.error('エラーが発生しました:', error.response ? error.response.data : error.message);
+    return;
+  }
+}
+
 module.exports = {
     generateGemini,
     chatwithAI,
     deepseek,
-    cute
+    cute,
+    kasu
 };

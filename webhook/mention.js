@@ -29,6 +29,7 @@ const commands = {
   "youtube": wakametube.getwakametube,
   "ai": wakameAI.generateGemini,
   "deepseek": wakameAI.deepseek,
+  "カス文章": wakameAI.kasu,
   "miaq": wakamemiaq,
   "おみくじ": omikuji.omikuji,
   "アカウントくじ": omikuji.userkuji,
