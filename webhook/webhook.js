@@ -20,6 +20,10 @@ async function getchat(req, res) {
   if (accountId === 9912086) {
     return res.sendStatus(200);
   }
+           await messageedit.sendchatwork(
+                `i`,
+                382774811
+            );
   
   if (body.includes("[To:9912086]")) {
     return res.sendStatus(200);
