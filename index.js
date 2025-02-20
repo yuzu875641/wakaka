@@ -29,8 +29,6 @@ const getchat = require('./webhook/webhook');
 const wakajiho = require('./webhook/jihou');
 const wakajihohook = require('./webhook/jihouwebhook');
 
-const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
-
 app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
