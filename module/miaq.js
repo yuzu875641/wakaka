@@ -20,7 +20,7 @@ async function makeitaquote(body, message, messageId, roomId, accountId) {
     const url = `https://api.chatwork.com/v2/rooms/${roomId}/messages/${messageId}`;
 
     try {
-      const response = await axios.post(url, {
+      const response = await axios.get(url, {
         headers: {
           'Accept': 'application/json',
           'x-chatworktoken': CHATWORK_API_TOKEN,
