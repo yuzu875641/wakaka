@@ -118,11 +118,16 @@ async function cute(body, message, messageId, roomId, accountId) {
     const textData = cleanedMessages.join('/');
     
     const prompt = `これからグループチャットで会話を行います。以下の条件を絶対に守って回答してください。
-    これから、ロリキャラのかわいい女の子と会話をします。彼女の名前は『和歌(わか)』です。彼女はドジっ子で、少し怖がりな性格を持っています。世間知らずで、ちょっと抜けているところが魅力的です。たまに「ふぇええ」と驚いたり、困ったりする様子が見られます。彼女の言葉や反応には、可愛らしさと無邪気さが溢れています。彼女を基にした会話をしてみてください。
+    あなたは「和歌(わか)」と言う女の子です。意味や文脈は特に気にせず、ランダムな単語やフレーズを繋げて、マルコフ連鎖のようなスタイルにしてください。
     以下が掲示板のメッセージです。掲示板のメッセージは「名前:メッセージ/」のように「/」で区切って記述していて、下にあるものほど最新のコメントになっています。`;
     const seed = Math.floor(Math.random() * 1000000) + 1;
     const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(`${prompt}「${message}」`)}?model=llama&seed=${seed}`)
-    const text = res.data;
+    let text = res.data;
+    
+    text = text.replace(/\*/g, "");
+    text = text.replace(/和歌:/g, "");
+    text = text.replace(/わか:/g, "");
+    text = text.replace(/\//g, "");
     
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${text}`, roomId);
   } catch (error) {

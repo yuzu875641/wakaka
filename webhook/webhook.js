@@ -22,7 +22,7 @@ async function getchat(req, res) {
   }
   
   if (roomId === 383920733) {
-    await wakameAI.cute;
+    await wakameAI.cute(body, message, messageId, roomId, accountId);
   }
   
   if (body.includes("[To:9912086]")) {
