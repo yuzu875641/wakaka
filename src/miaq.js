@@ -18,10 +18,10 @@ async function makeitaquote(req, res) {
   console.log(req.body);
   const { imageUrl, name, message, acID } = req.body;
   try {
-        const response = await axios.get("https://cdn.glitch.global/cead3b68-f072-4e8f-93ef-cbaf44ea9718/IMG_2617.png", { responseType: 'arraybuffer' });
+        const response = await axios.get("https://cdn.glitch.global/21c63086-ffc1-4d28-8e9a-e2c12f51b431/IMG_2577.png?v=1740068521568", { responseType: 'arraybuffer' });
         const backgroundBuffer = Buffer.from(response.data);
         const resizedbackBuffer = await sharp(backgroundBuffer)
-            .resize(500, 630)
+            .extract({ left: 0, top: 0, width: 500, height: 630 })
             .toBuffer();
 
         const iconResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
