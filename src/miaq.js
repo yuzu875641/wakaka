@@ -26,34 +26,11 @@ async function makeitaquote(req, res) {
         const iconResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
         const iconBuffer = Buffer.from(iconResponse.data);
     
-const resizedImage = await sharp(iconBuffer)
-  .resize(500, 630)
-  .toBuffer();
+    const resizedIconBuffer = await sharp(iconBuffer)
+      .resize(500, 630)
+      .greyscale()
+      .toBuffer();
 
-const { data, info } = await sharp(resizedImage)
-  .raw()
-  .toBuffer({ resolveWithObject: true });
-
-const { width, height } = info;
-const output = Buffer.alloc(width * height * 4);
-const blendFactor = 0.3;
-
-for (let i = 0; i < width * height; i++) {
-  const offset = i * 4;
-  const r = data[offset];
-  const g = data[offset + 1];
-  const b = data[offset + 2];
-
-  const grayscale = 0.299 * r + 0.587 * g + 0.114 * b;
-
-  output[offset] = Math.round((1 - blendFactor) * grayscale + blendFactor * r);
-  output[offset + 1] = Math.round((1 - blendFactor) * grayscale + blendFactor * g);
-  output[offset + 2] = Math.round((1 - blendFactor) * grayscale + blendFactor * b);
-  output[offset + 3] = 255;
-}
-
-const resizedIconBuffer = await sharp(output, { raw: { width, height, channels: 4 } }).toBuffer();
-     
     const baseurl = await new MiQ()
       .setText(message)
       .setAvatar('https://cdn.discordapp.com/avatars/1333300001778176082/b24986060349791144eaba260105c5f5')
@@ -123,33 +100,11 @@ async function makeitaquotebuffer(imageUrl, name, message, acID) {
     const iconResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
     const iconBuffer = Buffer.from(iconResponse.data);
     
-    const resizedImage = await sharp(iconBuffer)
+    const resizedIconBuffer = await sharp(iconBuffer)
       .resize(500, 630)
+      .greyscale()
       .toBuffer();
-
-    const { data, info } = await sharp(resizedImage)
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-
-    const output = Buffer.alloc(500 * height * 4);
-    const blendFactor = 0.3;
-
-    for (let i = 0; i < width * height; i++) {
-      const offset = i * 4;
-      const r = data[offset];
-      const g = data[offset + 1];
-      const b = data[offset + 2];
-
-      const grayscale = 0.299 * r + 0.587 * g + 0.114 * b;
-
-      output[offset] = Math.round((1 - blendFactor) * grayscale + blendFactor * r);
-      output[offset + 1] = Math.round((1 - blendFactor) * grayscale + blendFactor * g);
-      output[offset + 2] = Math.round((1 - blendFactor) * grayscale + blendFactor * b);
-      output[offset + 3] = 255;
-    }
-
-    const resizedIconBuffer = await sharp(output, { raw: { width: 500, height: 630, channels: 4 } }).toBuffer();
-
+    
     const baseurl = await new MiQ()
       .setText(message)
       .setAvatar('https://cdn.discordapp.com/avatars/1333300001778176082/b24986060349791144eaba260105c5f5')

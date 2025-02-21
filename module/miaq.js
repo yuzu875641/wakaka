@@ -28,7 +28,8 @@ async function makeitaquote(body, message, messageId, roomId, accountId) {
       });
       
       const name = response.data.account.name;
-      const imageUrl = response.data.account.avatar_image_url;
+      const imageUrl1 = response.data.account.avatar_image_url;
+      const imageUrl = imageUrl1.replace(/rsz\./g, '');
       const acid = response.data.account.account_id;
       const ms = response.data.body;
       
