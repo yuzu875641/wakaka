@@ -14,7 +14,6 @@ var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
 async function makeitaquote(req, res) {
-  console.log('すたーと');
   console.log(req.body);
   const { imageUrl, name, message, acID } = req.body;
   try {
@@ -111,4 +110,83 @@ const resizedIconBuffer = await sharp(output, { raw: { width, height, channels: 
   }
 }
 
-module.exports = makeitaquote;
+//バッファ
+async function makeitaquotebuffer(imageUrl, name, message, acID) {
+  try {
+    const response = await axios.get("https://cdn.glitch.global/21c63086-ffc1-4d28-8e9a-e2c12f51b431/IMG_2577.png?v=1740068521568", { responseType: 'arraybuffer' });
+    const backgroundBuffer = Buffer.from(response.data);
+    
+    const resizedbackBuffer = await sharp(backgroundBuffer)
+      .extract({ left: 0, top: 0, width: 500, height: 630 })
+      .toBuffer();
+
+    const iconResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
+    const iconBuffer = Buffer.from(iconResponse.data);
+    
+    const resizedImage = await sharp(iconBuffer)
+      .resize(500, 630)
+      .toBuffer();
+
+    const { data, info } = await sharp(resizedImage)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const { width, height } = info;
+    const output = Buffer.alloc(width * height * 4);
+    const blendFactor = 0.3;
+
+    for (let i = 0; i < width * height; i++) {
+      const offset = i * 4;
+      const r = data[offset];
+      const g = data[offset + 1];
+      const b = data[offset + 2];
+
+      const grayscale = 0.299 * r + 0.587 * g + 0.114 * b;
+
+      output[offset] = Math.round((1 - blendFactor) * grayscale + blendFactor * r);
+      output[offset + 1] = Math.round((1 - blendFactor) * grayscale + blendFactor * g);
+      output[offset + 2] = Math.round((1 - blendFactor) * grayscale + blendFactor * b);
+      output[offset + 3] = 255;
+    }
+
+    const resizedIconBuffer = await sharp(output, { raw: { width, height, channels: 4 } }).toBuffer();
+
+    const baseurl = await new MiQ()
+      .setText(message)
+      .setAvatar('https://cdn.discordapp.com/avatars/1333300001778176082/b24986060349791144eaba260105c5f5')
+      .setUsername(`ID${acID}`)
+      .setDisplayname(name)
+      .setColor(false)
+      .setWatermark('Make it a Quote#massiro')
+      .generate();
+
+    const baseResponse = await axios.get(baseurl, { responseType: 'arraybuffer' });
+    const baseBuffer = Buffer.from(baseResponse.data);
+
+    const outputBuffer = await sharp(baseBuffer)
+      .composite([
+        {
+          input: resizedIconBuffer,
+          top: 0,
+          left: 0
+        },
+        {
+          input: resizedbackBuffer,
+          top: 0,
+          left: 0
+        }
+      ])
+      .toBuffer();
+
+    return outputBuffer;
+
+  } catch (error) {
+    console.error(error);
+    throw new Error('エラーが発生しました。');
+  }
+}
+
+module.exports = {
+    makeitaquote,
+    makeitaquotebuffer
+};
