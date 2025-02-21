@@ -3,7 +3,7 @@
 // ============================
 
 const axios = require('axios');
-const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKEN;
+const CHATWORK_API_TOKEN = process.env.CHATWORK_API_TOKENmain;
 
 const filetocw = require('../suisho/file');
 
@@ -11,14 +11,15 @@ const filetocw = require('../suisho/file');
 async function makeitaquote(body, message, messageId, roomId, accountId) {
   const chatworkUrl = body.replace(/\[To:\d+\]和歌さん|\/miaq\/|\s+/g, "");
   const miaqIds = [...chatworkUrl.matchAll(/(?<=rid\d+-)(\d+)/g)].map(match => match[0]);
-  
+  const roomIds = [...chatworkUrl.matchAll(/(?<=rid)(\d+)(?=-)/g)].map(match => match[0]);
   if (miaqIds.length === 0) {
     return;
   }
 
   for (let i = 0; i < miaqIds.length; i++) {
     const messageId = miaqIds[i];
-    const url = `https://api.chatwork.com/v2/rooms/${roomId}/messages/${messageId}`;
+    const roomIddesu = roomIds[i];
+    const url = `https://api.chatwork.com/v2/rooms/${roomIddesu}/messages/${messageId}`;
 
     try {
       const response = await axios.get(url, {
