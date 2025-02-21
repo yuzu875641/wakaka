@@ -52,6 +52,7 @@ const commands = {
   "同人": doujin.search,
   "tops": ranking.topNeo,
   "topshack": ranking.topNeoHack,
+  "topfile": ranking.topFile,
   "restart": restartok
 };
 

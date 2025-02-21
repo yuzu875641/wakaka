@@ -88,6 +88,32 @@ function calculateMessageDiffs(supabaseData, chatworkRoomlist) {
   return diffs;
 }
 
+//ファイル数える
+function calculateFileDiffs(supabaseData, chatworkRoomlist) {
+  if (!supabaseData || !supabaseData.length || !chatworkRoomlist) {
+    return [];
+  }
+  const latestSupabaseList = JSON.parse(JSON.stringify(supabaseData[0].list));
+  const diffs = [];
+  chatworkRoomlist.forEach(room => {
+    const room_id = room.room_id;
+    const chatworkMessageNum = room.file_num;
+    const supabaseRoomData = latestSupabaseList.find(item => item.room_id === room_id);
+    if (supabaseRoomData) {
+      const supabaseMessageNum = supabaseRoomData.file_num;
+      const diff = chatworkMessageNum - supabaseMessageNum;
+
+      diffs.push({
+        room_id,
+        name: room.name,
+        diff,
+      });
+    }
+  });
+  diffs.sort((a, b) => b.diff - a.diff);
+  return diffs;
+}
+
 async function top(roomId) {
   const supabaseData = await get();
   const chatworkRoomlist = await getCWdata.getChatworkRoomlist();
@@ -139,6 +165,7 @@ async function topNeo(body, message, messageId, roomId, accountId) {
 
   await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
 }
+
 async function topNeoHack(body, message, messageId, roomId, accountId) {
   const supabaseData = await get();
   const chatworkRoomlist = await getCWdata.getChatworkRoomlist();
@@ -164,11 +191,39 @@ async function topNeoHack(body, message, messageId, roomId, accountId) {
 
   await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
 }
+
+async function topFile(body, message, messageId, roomId, accountId) {
+  const supabaseData = await get();
+  const chatworkRoomlist = await getCWdata.getChatworkRoomlist();
+
+  if (!supabaseData || !chatworkRoomlist) {
+    console.warn('SupabaseまたはChatWorkデータの取得に失敗しました。');
+    return;
+  }
+
+  const messageDiffs = calculateFileDiffs(supabaseData, chatworkRoomlist);
+
+  if (!messageDiffs.length) {
+    console.log('message_numのデータが見つかりません。');
+    return;
+  }
+
+  const top8Diffs = messageDiffs.slice(0, 8);
+
+  let chatworkMessage = '[info][title]ファイル数ランキング[/title]';
+  top8Diffs.forEach((item, index) => {
+    chatworkMessage += `[download:1681682877]${index + 1}位[/download] ${item.name}\n(ID: ${item.room_id}) - ${item.diff}個。[hr]`;
+  });
+
+  await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん${chatworkMessage}[hr]統計開始: ${supabaseData[0].day}、${supabaseData[0].time}時[/info]`, roomId);
+}
+
 module.exports = {
     save,
     get,
     gget,
     top,
     topNeo,
-    topNeoHack
+    topNeoHack,
+    topFile
 };
