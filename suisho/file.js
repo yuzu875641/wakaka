@@ -15,6 +15,7 @@ var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
 const messageedit = require('./message');
+const miaq = require('../src/miaq');
 
 //URLから画像を取得
 async function sendFile(roomId, url, filename, accountId, messageId) {
@@ -157,30 +158,16 @@ async function sendmiaq(roomId, imageUrl, name, message, acid) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');
+
     if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
+      fs.mkdirSync(outputDir, { recursive: true });
     }
 
     const localFilePath = path.join(outputDir, `${roomId}-${fileId}.png`);
 
-    const writer = fs.createWriteStream(localFilePath);
-    const response = await axios({
-      method: 'post',
-      url: 'https://wawawa2.glitch.me/generate',
-      data: {
-        imageUrl: imageUrl,
-        name: name,
-        message: message,
-        acID: acid,
-      },
-      responseType: 'stream'
-    });
-    response.data.pipe(writer);
+    const imageBuffer = await miaq.makeitaquotebuffer(imageUrl, name, message, acid);
 
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-    });
+    fs.writeFileSync(localFilePath, imageBuffer);
 
     const formData = new FormData();
     formData.append('file', fs.createReadStream(localFilePath));

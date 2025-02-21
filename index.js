@@ -50,7 +50,7 @@ app.get('/pp', (req, res) => {
 });          
 
 app.all("/generate", (req, res) => {
-  makeitaquote(req, res);
+  makeitaquote.makeitaquote(req, res);
 });
 
 app.post("/jiho", (req, res) => {

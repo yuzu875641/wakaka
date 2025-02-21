@@ -131,8 +131,7 @@ async function makeitaquotebuffer(imageUrl, name, message, acID) {
       .raw()
       .toBuffer({ resolveWithObject: true });
 
-    const { width, height } = info;
-    const output = Buffer.alloc(width * height * 4);
+    const output = Buffer.alloc(500 * height * 4);
     const blendFactor = 0.3;
 
     for (let i = 0; i < width * height; i++) {
@@ -149,7 +148,7 @@ async function makeitaquotebuffer(imageUrl, name, message, acID) {
       output[offset + 3] = 255;
     }
 
-    const resizedIconBuffer = await sharp(output, { raw: { width, height, channels: 4 } }).toBuffer();
+    const resizedIconBuffer = await sharp(output, { raw: { width: 500, height: 630, channels: 4 } }).toBuffer();
 
     const baseurl = await new MiQ()
       .setText(message)
