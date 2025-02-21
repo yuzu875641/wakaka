@@ -14,12 +14,12 @@ const wakamemiaq = require('../module/miaq');
 const omikuji = require('../module/omikuji');
 const wakameSetUp = require('../module/setup');
 const wakametube = require('../module/wakametube');
+const ranking = require('../module/tops');
 
 const urlFile = require('../module/plus/file');
 
 const jihouchan = require('../webhook/jihou');
 const doujin = require('../jihou/h');
-const ranking = require('../jihou/tops');
 
 const restartok = require('../server/restart');
 

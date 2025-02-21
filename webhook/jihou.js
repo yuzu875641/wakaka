@@ -8,7 +8,7 @@ const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
 const sendfile = require('../jihou/sendfile');
-const ranking = require('../jihou/tops');
+const ranking = require('../module/tops');
 const messageedit = require('../suisho/message');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
