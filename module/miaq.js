@@ -9,8 +9,9 @@ const filetocw = require('../suisho/file');
 
 //Makeitaquote
 async function makeitaquote(body, message, messageId, roomId, accountId) {
-  const miaqIds = [...message.matchAll(/(?<=to=\d+-)(\d+)/g)].map(match => match[0]);
-
+  const chatworkUrl = body.replace(/\[To:\d+\]和歌さん|\/miaq\/|\s+/g, "");
+  const miaqIds = [...chatworkUrl.matchAll(/(?<=rid\d+-)(\d+)/g)].map(match => match[0]);
+  
   if (miaqIds.length === 0) {
     return;
   }
