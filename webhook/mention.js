@@ -100,11 +100,6 @@ async function mentionWebhook(req, res) {
         const command = getCommand(body);
         if (command && commands[command]) {
             await commands[command](body, message, messageId, roomId, accountId);
-        } else if (command) {
-            await messageedit.sendchatwork(
-                `[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n存在しないコマンドです`,
-                roomId
-            );
         }
 
         res.sendStatus(200);
