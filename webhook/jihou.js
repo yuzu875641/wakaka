@@ -8,7 +8,6 @@ const { DateTime } = require('luxon');
 const geminiAPIKey = process.env.GEMINI_API;
 
 const sendfile = require('../jihou/sendfile');
-const ranking = require('../module/tops');
 const messageedit = require('../suisho/message');
 
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
@@ -25,12 +24,6 @@ async function jihou(req, res) {
       if (randomValue < 0.01) {
         await sendfile.sendFile(382774811, "https://pic.re/image");
       }
-    return res.sendStatus(200);
-  }
-  
-  if (Id === "ranking") {
-    await ranking.top(382774811);
-    await ranking.save();
     return res.sendStatus(200);
   }
   
