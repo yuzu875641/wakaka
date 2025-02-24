@@ -14,7 +14,6 @@ const wakamemiaq = require('../module/miaq');
 const omikuji = require('../module/omikuji');
 const wakameSetUp = require('../module/setup');
 const wakametube = require('../module/wakametube');
-const ranking = require('../module/tops');
 
 const urlFile = require('../module/plus/file');
 
@@ -50,9 +49,6 @@ const commands = {
   "gif": jihouchan.gif,
   "キャラ": jihouchan.waifu,
   "同人": doujin.search,
-  "tops": ranking.topNeo,
-  "topshack": ranking.topNeoHack,
-  "topfile": ranking.topFile,
   "restart": restartok
 };
 
