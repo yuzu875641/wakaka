@@ -15,8 +15,7 @@
     "ytsr": "latest",
     "luxon": "^3.5.0",
     "cheerio": "^1.0.0",
-    "crypto": "^1.0.1",
-    "@supabase/supabase-js": "^2.48.0"
+    "crypto": "^1.0.1"
   },
   "narflinger": {
     "basenames": [
