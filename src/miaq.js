@@ -28,7 +28,7 @@ async function makeitaquote(req, res) {
     
     const resizedIconBuffer = await sharp(iconBuffer)
       .resize(500, 630)
-      .modulate({ saturation: 0.3 })
+      .modulate({ saturation: 0.4 })
       .toBuffer();
 
     const baseurl = await new MiQ()
@@ -102,7 +102,7 @@ async function makeitaquotebuffer(imageUrl, name, message, acID) {
     
     const resizedIconBuffer = await sharp(iconBuffer)
       .resize(500, 630)
-      .modulate({ saturation: 0.3 })
+      .modulate({ saturation: 0.4 })
       .toBuffer();
     
     const baseurl = await new MiQ()

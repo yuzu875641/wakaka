@@ -254,9 +254,15 @@ async function gif(body, message, messageId, roomId, accountId) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const localFilePath = path.join(outputDir, `${roomId}-${fileId}.jpeg`);
+    const kawawords = ["alarm", "amazing", "ask", "baka", "bite", "blush", "blyat", "boop", "clap", "coffee", "confused", "cry", "cuddle", "cute", "dance", "destroy", "die", "disappear", "dodge", "error", "facedesk", "facepalm", "fbi", "fight", "happy", "hide", "highfive", "hug", "kill", "kiss", "laugh", "lick", "lonely", "love", "mad", "money", "nom", "nosebleed", "ok", "party", "pat", "peek", "poke", "pout", "protect", "puke", "punch", "purr", "pusheen", "run", "salute", "scared", "scream", "shame", "shocked", "shoot", "shrug", "sip", "sit", "slap", "sleepy", "smile", "smoke", "smug", "spin", "stare", "stomp", "tickle", "trap", "triggered", "uwu", "wasted", "wave", "wiggle", "wink", "yeet"];
+    
+    if(!message){
+      message = kawawords[Math.floor(Math.random() * kawawords.length)];
+    }
     
     const url = await reqkawaii.gif(message);
+    
+    const localFilePath = path.join(outputDir, `${roomId}-${message}-${fileId}.jpeg`);
     
     const response = await axios.get(url, { responseType: 'arraybuffer' });
     const imageBuffer = response.data;
