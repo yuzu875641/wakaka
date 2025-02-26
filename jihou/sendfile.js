@@ -19,6 +19,8 @@ const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
+const trustroom = [382774811,383920733];
+
 async function sendFile(roomId, url) {
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
@@ -201,6 +203,10 @@ async function omakasendFile(body, message, messageId, roomId, accountId) {
 
 //ふぉおおおおおおおおお
 async function rrr34(body, message, messageId, roomId, accountId) {
+  if (!trustroom.includes(roomId)) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nError:許可されていない`, roomId);
+    return;
+  }
   try {
     const fileId = randomId(randomIdlen, randomIdpattern);
     const outputDir = path.join(__dirname, '..', 'image');

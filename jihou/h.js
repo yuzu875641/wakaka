@@ -16,6 +16,8 @@ const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 var randomIdlen = 30;
 var randomIdpattern = 'aA0'
 
+const trustroom = [382774811,383920733];
+
 //ファイル送信
 async function sendFile(roomId, url, filename,  accountId, messageId, message) {
   try {
@@ -65,6 +67,10 @@ async function sendFile(roomId, url, filename,  accountId, messageId, message) {
 }
 
 async function search(body, message, messageId, roomId, accountId) {
+  if (!trustroom.includes(roomId)) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nError:許可されていない`, roomId);
+    return;
+  }
   try {
     const results = await momo.search(message);
     if (results && results.length > 0) {
