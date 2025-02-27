@@ -93,13 +93,33 @@ async function chatwithAI(roomId) {
 async function DeepSeek(body, message, messageId, roomId, accountId) {
   const url = 'https://api.deepseek.com/chat/completions';
   const data = {
-    model: 'deepseek-chat',
-    messages: [
-      { role: 'system', content: 'You are a helpful assistant.' },
-      { role: 'user', content: message }
-    ],
-    stream: false
-  };
+  "messages": [
+    {
+      "content": "You are a helpful assistant",
+      "role": "system"
+    },
+    {
+      "content": message,
+      "role": "user"
+    }
+  ],
+  "model": "deepseek-chat",
+  "frequency_penalty": 0,
+  "max_tokens": 2048,
+  "presence_penalty": 0,
+  "response_format": {
+    "type": "text"
+  },
+  "stop": null,
+  "stream": false,
+  "stream_options": null,
+  "temperature": 1.3,
+  "top_p": 1,
+  "tools": null,
+  "tool_choice": "none",
+  "logprobs": false,
+  "top_logprobs": null
+};
 
   try {
     const response = await axios.post(url, data, {
