@@ -4,7 +4,7 @@
 
 const axios = require('axios');
 const geminiAPIKey = process.env.GEMINI_API;
-const deepseekapiKey = process.env.DeepSeekAPI;
+const API_KEY = process.env.openrouterAPI;
 
 const messageedit = require('../suisho/message');
 const getCWdata = require('../suisho/cwdata');
@@ -91,43 +91,19 @@ async function chatwithAI(roomId) {
 
 //DeepSeek中国
 async function DeepSeek(body, message, messageId, roomId, accountId) {
-  const url = 'https://api.deepseek.com/chat/completions';
-  const data = {
-  "messages": [
-    {
-      "content": "You are a helpful assistant",
-      "role": "system"
-    },
-    {
-      "content": message,
-      "role": "user"
-    }
-  ],
-  "model": "deepseek-chat",
-  "frequency_penalty": 0,
-  "max_tokens": 2048,
-  "presence_penalty": 0,
-  "response_format": {
-    "type": "text"
-  },
-  "stop": null,
-  "stream": false,
-  "stream_options": null,
-  "temperature": 1.3,
-  "top_p": 1,
-  "tools": null,
-  "tool_choice": "none",
-  "logprobs": false,
-  "top_logprobs": null
-};
-
   try {
-    const response = await axios.post(url, data, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${deepseekapiKey}`
-      }
-    });
+    const headers = {
+      'Authorization': `Bearer ${API_KEY}`,
+      'Content-Type': 'application/json'
+    };
+
+    const data = {
+      model: 'deepseek/deepseek-r1-distill-llama-70b:free',
+      messages: [{ role: 'user', content: message }]
+    };
+
+    const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', data, { headers });
+    console.log(response)
     const ms = response.data;
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${ms}`, roomId);
   } catch (error) {
