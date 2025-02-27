@@ -4,6 +4,7 @@
 
 const axios = require('axios');
 const geminiAPIKey = process.env.GEMINI_API;
+const deepseekapiKey = process.env.DeepSeekAPI;
 
 const messageedit = require('../suisho/message');
 const getCWdata = require('../suisho/cwdata');
@@ -88,8 +89,36 @@ async function chatwithAI(roomId) {
   }
 }
 
-//DeepSeek
-async function deepseek(body, message, messageId, roomId, accountId) {
+//DeepSeek中国
+async function DeepSeek(body, message, messageId, roomId, accountId) {
+  const url = 'https://api.deepseek.com/chat/completions';
+  const data = {
+    model: 'deepseek-chat',
+    messages: [
+      { role: 'system', content: 'You are a helpful assistant.' },
+      { role: 'user', content: message }
+    ],
+    stream: false
+  };
+
+  try {
+    const response = await axios.post(url, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${deepseekapiKey}`
+      }
+    });
+    const ms = response.data;
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n${ms}`, roomId);
+  } catch (error) {
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラーが発生しました。`, roomId);
+    console.error('エラーが発生しました:', error.response ? error.response.data : error.message);
+    return;
+  }
+}
+
+//DeepSeek日本
+async function deepseekJa(body, message, messageId, roomId, accountId) {
   try {
     const seed = Math.floor(Math.random() * 1000000) + 1;
     const res = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(message)}?model=deepseek-r1&seed=${seed}`)
@@ -155,7 +184,8 @@ async function kasu(body, message, messageId, roomId, accountId) {
 module.exports = {
     generateGemini,
     chatwithAI,
-    deepseek,
+    DeepSeek,
+    deepseekJa,
     cute,
     kasu
 };
