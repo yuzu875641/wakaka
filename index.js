@@ -62,14 +62,3 @@ app.post("/jiho", (req, res) => {
 app.post("/jihowebhook", (req, res) => {
   wakajihohook.mentionWebhook(req, res);
 });
-
-app.get('/file/*', (req, res) => {
-  const filePath = path.join(__dirname, req.params[0]);
-  fs.readFile(filePath, 'utf8', (err, data) => {
-    if (err) {
-      res.status(404).send('File not found');
-    } else {
-      res.status(200).send(`<pre><code>${data}</pre></code>`);
-    }
-  });
-});

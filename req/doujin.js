@@ -151,7 +151,7 @@ async function search(q) {
 async function getpagemomo(q) {
   try {
     const p = await totallage(`${mm}/?s=${encodeURIComponent(q)}`);
-    const page = await paged(p);
+    const page = await Math.floor(Math.random() * p) + 1;
     let url = `${mm}/page/${page}/?s=${encodeURIComponent(q)}`;
     if(!q){
       const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
@@ -180,7 +180,7 @@ async function getpagemomo(q) {
 async function getpagenya(q) {
   try {
     const p = await totallage(`${nya}/?s=${encodeURIComponent(q)}`);
-    const page = await paged(p);
+    const page = await Math.floor(Math.random() * p) + 1;
     let url = `${nya}/page/${page}/?s=${encodeURIComponent(q)}`;
     if (!q) {
       const ppurl = ["https://nyahentai.re", "https://nyahentai.re/rising"];
@@ -236,10 +236,6 @@ async function totallage(url) {
     console.log('エラーが発生しました:', error);
     return 1;
   }
-}
-
-function paged(p) {
-  return Math.floor(Math.random() * p) + 1;
 }
 
 module.exports = {
