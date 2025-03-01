@@ -51,7 +51,7 @@ async function sendFile(roomId, url) {
     console.log(newsde);
     const pnprompt = `以下のニュース内容を「どこどこでなになにがあったみたい。楽しそうだねぇ」と言った40字以内のフランクな内容に日本語に変換してください。${newsde}`;
     const teresponse = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiAPIKey}`,
       {
         contents: [
           {
@@ -321,7 +321,7 @@ async function waifu(body, message, messageId, roomId, accountId) {
     console.log(des);
     const pnprompt = `次のアニメまたは漫画のキャラクターについて簡単にまとめる文章を作って。既存のネット情報を使っても構いません。「${name}」{$des}`;
     const teresponse = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${geminiAPIKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiAPIKey}`,
       {
         contents: [
           {
