@@ -4,6 +4,7 @@
 
 const messageedit = require('../suisho/message');
 const getCWdata = require('../suisho/cwdata');
+const filetocw = require('../suisho/file');
 
 //利用者ランダム表示
 async function RandomMember(body, message, messageId, roomId, accountId) {
@@ -51,6 +52,10 @@ async function Membericon(body, message, messageId, roomId, accountId) {
 
 //ルームの情報
 async function Roominfo(body, message, messageId, roomId, accountId) {
+  if(message == 382623217){
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん。そのルームの情報はないみたい(´・ω・｀)`, roomId);
+    return;
+  }
   try {
     const roominfos = await getCWdata.getChatworkRoom(message);
     const roommembernumber = await getCWdata.getChatworkRoomMemberCount(message);
