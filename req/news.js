@@ -4,7 +4,7 @@ const apiKey = process.env.newskey;
 
 async function JapaneseNews() {
   try {
-    const response = await axios.get(`https://newsapi.org/v2/everything?q=tesla&from=2025-02-01&sortBy=publishedAt&apiKey=${apiKey}`);
+    const response = await axios.get(`https://newsapi.org/v2/everything?q=tesla&from=2025-04-22&sortBy=publishedAt&apiKey=${apiKey}`);
 
     if (response.data.articles.length > 0) {
       const articles = response.data.articles;
