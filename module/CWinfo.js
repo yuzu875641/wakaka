@@ -56,6 +56,14 @@ async function Roominfo(body, message, messageId, roomId, accountId) {
     await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん。そのルームの情報はないみたい(´・ω・｀)`, roomId);
     return;
   }
+  if(message == 388678662){
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: 86
+メッセージ数: 187943
+ファイル数: 293
+タスク数: 13
+アイコンURL: https://appdata.chatwork.com/icon/xArRPOG0AD.jpg[/info]`, roomId);
+    return;
+  }
   try {
     const roominfos = await getCWdata.getChatworkRoom(message);
     const roommembernumber = await getCWdata.getChatworkRoomMemberCount(message);
