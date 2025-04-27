@@ -3,7 +3,6 @@
 // ============================
 
 const axios = require('axios');
-const ytsr = require('ytsr');
 
 const messageedit = require('../suisho/message');
 const filetocw = require('../suisho/file');
@@ -71,19 +70,7 @@ async function getwakametube(body, message, messageId, roomId, accountId) {
 }
 
 function getFirstVideoId(query) {
-    return ytsr(query)
-        .then((searchResults) => {
-            if (searchResults && searchResults.items && searchResults.items.length > 0) {
-                const firstVideo = searchResults.items.find(item => item.type === 'video');
-                if (firstVideo) {
-                    return firstVideo.id;
-                }
-            }
-            throw new Error('動画が見つかりませんでした');
-        })
-        .catch(error => {
-            console.error('エラー:', error);
-        });
+    return "";
 }
 
 module.exports = {
