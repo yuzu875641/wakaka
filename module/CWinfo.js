@@ -52,16 +52,12 @@ async function Membericon(body, message, messageId, roomId, accountId) {
 
 //ルームの情報
 async function Roominfo(body, message, messageId, roomId, accountId) {
-  if(message == 382623217){
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん。そのルームの情報はないみたい(´・ω・｀)`, roomId);
-    return;
-  }
-  if(message == 388678662){
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: 86
-メッセージ数: 187943
-ファイル数: 293
-タスク数: 13
-アイコンURL: https://appdata.chatwork.com/icon/xArRPOG0AD.jpg[/info]`, roomId);
+  if(message == 391163626){
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: Error
+メッセージ数: Error
+ファイル数: Error
+タスク数: Error
+アイコンURL: https://appdata.chatwork.com/icon/6MoBPdml78.png[/info]`, roomId);
     return;
   }
   try {
@@ -79,6 +75,14 @@ async function Roominfo(body, message, messageId, roomId, accountId) {
 
 //ルームの情報(部屋リンクあり)
 async function Roominfos(body, message, messageId, roomId, accountId) {
+  if(message == 391163626){
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: Error
+メッセージ数: Error
+ファイル数: Error
+タスク数: Error
+アイコンURL: https://appdata.chatwork.com/icon/6MoBPdml78.png[info]招待リンクを取得できませんでした[/info][/info]`, roomId);
+    return;
+  }
   try {
     const roominfos = await getCWdata.getChatworkRoom(message);
     const roomlink = await getCWdata.getChatworkRoomlink(message);
