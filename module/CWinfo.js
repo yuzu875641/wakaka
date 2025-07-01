@@ -53,7 +53,7 @@ async function Membericon(body, message, messageId, roomId, accountId) {
 //ルームの情報
 async function Roominfo(body, message, messageId, roomId, accountId) {
   if(message == 391163626){
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: Error
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]ペンギン水族館[/title]メンバー数: Error
 メッセージ数: Error
 ファイル数: Error
 タスク数: Error
@@ -76,7 +76,7 @@ async function Roominfo(body, message, messageId, roomId, accountId) {
 //ルームの情報(部屋リンクあり)
 async function Roominfos(body, message, messageId, roomId, accountId) {
   if(message == 391163626){
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]Chatwork運営[/title]メンバー数: Error
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\n[info][title]ペンギン水族館[/title]メンバー数: Error
 メッセージ数: Error
 ファイル数: Error
 タスク数: Error
