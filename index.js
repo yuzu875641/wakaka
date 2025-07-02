@@ -55,7 +55,6 @@ app.all("/generate", (req, res) => {
 });
 
 app.post("/jiho", (req, res) => {
-  console.log("jiho")
   wakajiho.jihou(req, res);
 });
 

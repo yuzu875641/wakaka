@@ -2,8 +2,6 @@
 // メンションを受けた際の処理。
 // ============================
 
-const reqcheck = require('../middleware/sign');
-
 const sccheck = require('../suisho/sccheck');
 const messageedit = require('../suisho/message');
 
@@ -14,6 +12,8 @@ const wakamemiaq = require('../module/miaq');
 const omikuji = require('../module/omikuji');
 const wakameSetUp = require('../module/setup');
 const wakametube = require('../module/wakametube');
+const ranking = require('../module/tops');
+const memberfound = require('../module/memberll');
 
 const urlFile = require('../module/plus/file');
 
@@ -50,6 +50,11 @@ const commands = {
   "gif": jihouchan.gif,
   "キャラ": jihouchan.waifu,
   "同人": doujin.search,
+  "findUser": memberfound.mememe,
+  "tops": ranking.topNeo,
+  "topshack": ranking.topNeoHack,
+  "topfile": ranking.topFile,
+  "topssave": ranking.saving,
   "restart": restartok
 };
 
@@ -61,10 +66,6 @@ function getCommand(body) {
 }
 
 async function mentionWebhook(req, res) {
-  const c = await reqcheck(req);
-  if (c !== "ok") {
-    return res.sendStatus(400);
-  }
   
     const accountId = req.body.webhook_event.from_account_id;
     const roomId = req.body.webhook_event.room_id;

@@ -10,6 +10,8 @@ const geminiAPIKey = process.env.GEMINI_API;
 const sendfile = require('../jihou/sendfile');
 const messageedit = require('../suisho/message');
 
+const ranking = require('../module/tops');
+
 const CHATWORK_API_TOKEN = process.env.jihouCHATWORK_API_TOKEN;
 const apiKey = process.env.newskey;
 
@@ -19,11 +21,9 @@ var randomIdpattern = 'aA0'
 async function jihou(req, res) {
   const Id = req.body.checkId;
   console.log(Id)
-  if (Id === "wataame") {
-    const randomValue = Math.random();
-      if (randomValue < 0.01) {
-        await sendfile.sendFile(382774811, "https://pic.re/image");
-      }
+  if (Id === "ranking") {
+    await ranking.top(396176442);
+    await ranking.save();
     return res.sendStatus(200);
   }
   
