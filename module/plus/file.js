@@ -1,5 +1,5 @@
-const filetocw = require('/app/suisho/file');
-const messageedit = require('/app/suisho/message');
+const filetocw = require('../../../suisho/file');
+const messageedit = require('../../../suisho/message');
 
 const randomId = require('random-id');
 
