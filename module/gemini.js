@@ -4,7 +4,7 @@
 
 const axios = require('axios');
 const geminiAPIKey = process.env.GEMINI_API;
-const API_KEY = process.env.openrouterAPI;
+const API_KEY = "openrouterAPI";
 
 const messageedit = require('../suisho/message');
 const getCWdata = require('../suisho/cwdata');
