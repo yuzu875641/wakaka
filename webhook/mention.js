@@ -15,7 +15,7 @@ const wakametube = require('../module/wakametube');
 const ranking = require('../module/tops');
 const memberfound = require('../module/memberll');
 
-const urlFile = require('../module/plus/file');
+const urlFile = require('../module/plusfile');
 
 const jihouchan = require('../webhook/jihou');
 const doujin = require('../jihou/h');
