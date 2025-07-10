@@ -9,6 +9,8 @@ const getchat = require('./webhook/webhook');
 const wakajiho = require('./webhook/jihou');
 const wakajihohook = require('./webhook/jihouwebhook');
 
+const port = process.env.PORT || 3000;
+
 app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -41,5 +43,6 @@ app.post("/jihowebhook", (req, res) => {
   wakajihohook.mentionWebhook(req, res);
 });
 
-// これだけでOK
-module.exports = app;
+app.listen(port, () => {
+  console.log(`listening on port ${port}`)
+})
