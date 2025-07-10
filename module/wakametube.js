@@ -7,7 +7,8 @@ const axios = require('axios');
 const messageedit = require('../suisho/message');
 const filetocw = require('../suisho/file');
 
-const wakametube = process.env.wakametube;
+//わかめtubeのURL
+const wakametube = "wakametube";
 
 //youtube
 const YOUTUBE_URL = /(?:https?:\/\/)?(?:www\.)?youtu(?:\.be\/|be\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w\-]+)/;
