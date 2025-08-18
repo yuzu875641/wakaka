@@ -106,7 +106,7 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     await sendFile(roomId, `${data.imageUrls[0]}`, 1, accountId, messageId, InfoMessage);
     for (var i = 1; i < data.imageUrls.length; i++) {
       await new Promise(resolve => setTimeout(resolve, 5000));
-      await sendFile(roomId, `${data.imageUrls[i]}`, i);
+      await sendFile(roomId, `${data.imageUrls[i]}`, i + 1);
     }
   } catch (error) {
     console.log('エラーが発生しました:', error);
