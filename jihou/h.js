@@ -47,8 +47,6 @@ async function sendFile(roomId, url, filename,  accountId, messageId, message) {
     };
 
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
-
-    fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました');
   }
