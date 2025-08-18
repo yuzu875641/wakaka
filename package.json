@@ -15,7 +15,8 @@
     "cheerio": "^0.22.0",
     "ytsr": "latest",
     "form-data": "^4.0.1",
-    "@supabase/supabase-js": "^2.48.0"
+    "@supabase/supabase-js": "^2.48.0",
+    "miniget": "latest"
   },
   "description": "わかめ",
   "engines": {
