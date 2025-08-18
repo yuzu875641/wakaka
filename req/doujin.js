@@ -76,29 +76,18 @@ async function nyadoujin(id) {
 
       const pages = $('#post-number').text().trim() || 'ページ数不明';
 
-      let authors = '';
-      $('#post-tag .post-tag-table').each((i, elem) => {
-        const title = $(elem).find('.post-tag-title').text().trim();
-        if (title === '作者') {
-          authors = $(elem)
-            .find('.post-tags a[rel="tag"]')
-            .map((j, authorElem) => $(authorElem).text().trim())
-            .get()
-            .join(', ');
-        }
-      });
+      const links = $('#post-tag a[rel="tag"]');
+      const authors = links
+      .filter((i, a) => /\/artist\//.test($(a).attr('href')))
+      .map((i, a) => $(a).text().trim())
+      .get()
+      .join(', ');
 
-      let circle = '';
-      $('#post-tag .post-tag-table').each((i, elem) => {
-        const title = $(elem).find('.post-tag-title').text().trim();
-        if (title === 'サークル') {
-          circle = $(elem)
-            .find('.post-tags a[rel="tag"]')
-            .map((j, circleElem) => $(circleElem).text().trim())
-            .get()
-            .join(', ');
-        }
-      });
+      const circle = links
+      .filter((i, a) => /\/circle\//.test($(a).attr('href')))
+      .map((i, a) => $(a).text().trim())
+      .get()
+      .join(', ');
 
       const imageUrls = [];
       $('#post-comic img').each((i, img) => {
