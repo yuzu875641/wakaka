@@ -101,7 +101,7 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
       return;
     }
     console.log(data);
-    const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}？\n作者: ${data.authors || '不明'}\nサークル: ${data.circle || '不明'}`;
+    const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors || '不明'}\nサークル: ${data.circle || '不明'}`;
 
     await sendFile(roomId, `${data.imageUrls[0]}`, 1, accountId, messageId, InfoMessage);
     for (var i = 1; i < data.imageUrls.length; i++) {
