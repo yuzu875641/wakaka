@@ -160,14 +160,16 @@ async function search(q) {
      let result = await getpagenya(q);
      return result;
    }
-  const [momoResults, nyaResults] = await Promise.all([
+  const [momoResults, nyaResults, smResults] = await Promise.all([
       getpagemomo(q),
-      getpagenya(q)
+      getpagenya(q),
+      getpagesm(q)
   ]);
 
   let results = [];
     results.push(...momoResults);
     results.push(...nyaResults);
+    results.push(...smResults);
   
   if (results.length === 0) {
     throw new Error("見つからなかった");
@@ -188,7 +190,7 @@ async function getpagemomo(q) {
       const p = await totallage(`${mm}/?s=${encodeURIComponent(q)}`);
       const page = await Math.floor(Math.random() * p) + 1;
       url = `${mm}/page/${page}/?s=${encodeURIComponent(q)}`;
-    else {
+    } else {
       const ppurl = ["https://momon-ga.com","https://momon-ga.com/trend"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
@@ -215,11 +217,11 @@ async function getpagemomo(q) {
 //にゃー
 async function getpagenya(q) {
   try {
-    if (q) 
+    if (q) {
       const p = await totallage(`${nya}/?s=${encodeURIComponent(q)}`);
       const page = await Math.floor(Math.random() * p) + 1;
       url = `${nya}/page/${page}/?s=${encodeURIComponent(q)}`;
-    else {
+    } else {
       const ppurl = ["https://nyahentai.re", "https://nyahentai.re/rising"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
@@ -255,11 +257,11 @@ async function getpagenya(q) {
 //スマート
 async function getpagesm(q) {
   try {
-    if (q)
+    if (q) {
       const p = await totallageSM(`${sm}/search.php?keyword=${encodeURIComponent(q)}&s=%E6%A4%9C%E7%B4%A2`);
       const page = await Math.floor(Math.random() * p) + 1;
-      url = `${sm}/search.php?keyword=${encodeURIComponent(q)}&page=2&sort_key=1`;
-    else {
+      url = `${sm}/search.php?keyword=${encodeURIComponent(q)}&page=${page}&sort_key=1`;
+    } else {
       const ppurl = ["https://ddd-smart.net"];
       const randomIndex = Math.floor(Math.random() * ppurl.length);
       url = ppurl[randomIndex];
@@ -338,5 +340,6 @@ async function totallageSM(url) {
 module.exports = {
     search,
     doujin,
-    nyadoujin
+    nyadoujin,
+    smdoujin
 };
