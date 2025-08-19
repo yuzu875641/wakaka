@@ -129,15 +129,17 @@ async function smdoujin(id) {
       const match = pageText.match(/1\s*\/\s*(\d+)/);
       let pages = null;
       if (match) {
-        totalPages = parseInt(match[1], 10);
+        pages = parseInt(match[1], 10);
       }
-
       let authors = '不明';
-
-      let circle = $('.detail-box .foot-box a.pop_view').text().trim();
-
+      let circleName = '不明';
+      $('.detail-box').each((i, el) => {
+        const head = $(el).find('.head-box').text().trim();
+        if (head.includes('サークル')) {
+          circleName = $(el).find('.foot-box a').text().trim();
+        }
+      });
       imageUrl = `https://cdn.ddd-smart.net/${part1}/${part2}/`
-
       return {
         title,
         pages,
