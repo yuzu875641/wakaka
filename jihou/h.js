@@ -86,7 +86,6 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     if(!id){
       return;
     }
-    console.log(id);
     if (rule === "re" || rule === "mo") {
       moredoujin(id, roomId, accountId, messageId);
     }
