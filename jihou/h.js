@@ -60,12 +60,9 @@ async function search(body, message, messageId, roomId, accountId) {
   }
   try {
     const results = await momo.search(message);
-    console.log(results);
     if (results && results.length > 0) {
       const randomIndex = Math.floor(Math.random() * results.length);
       const selectedItem = results[randomIndex];
-      console.log("選択済み");
-      console.log(selectedItem);
       await fileedit.doujin(roomId, selectedItem.image, accountId, messageId, selectedItem.title, selectedItem.rule);
     } else {
       await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nごめん、見つかんないわ`,roomId);
