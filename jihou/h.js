@@ -82,6 +82,7 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     const ms = djmessage.body;
     const regex = new RegExp(`${roomId}-([a-zA-Z0-9]+)-`);
     const id = ms.match(regex);
+    const rule = id[1].substring(0, 2);
     console.log("data");
     if(!id){
       return;
@@ -126,7 +127,8 @@ async function moredoujin(id, roomId, accountId, messageId){
 
 async function smdoujin(id, roomId, accountId, messageId){
   try{
-    const data = await momo.smdoujin(id[1]);
+    const comicId = id[1].slice(2);
+    const data = await momo.smdoujin(comicId);
     if(!data){
       return;
     }
