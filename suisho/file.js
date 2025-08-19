@@ -349,6 +349,7 @@ async function doujin(roomId, url, accountId, messageId, message, rule) {
       nameId = url.match(regex)[1];
     }
     if (rule === "sm") {
+      console.log(url);
       const match2 = url.match(/\/(\d{8})\/(\d{3})\//);
       nameId = `${match2[1]}&${match2[2]}`
     }
@@ -399,6 +400,7 @@ async function doujin(roomId, url, accountId, messageId, message, rule) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました', error);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\エラー、あらら`, roomId);
   }
 }
 
