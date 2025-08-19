@@ -349,7 +349,6 @@ async function doujin(roomId, url, accountId, messageId, message, rule) {
       nameId = url.match(regex)[1];
     }
     if (rule === "sm") {
-      console.log(url);
       const match2 = url.match(/\/(\d{8})\/(\d{3})\//);
       nameId = `${match2[1]}&${match2[2]}`
     }
