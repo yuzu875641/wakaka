@@ -83,7 +83,6 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     const regex = new RegExp(`${roomId}-([a-zA-Z0-9]+)-`);
     const id = ms.match(regex);
     const rule = id[1].substring(0, 2);
-    console.log("data");
     if(!id){
       return;
     }
@@ -112,7 +111,6 @@ async function moredoujin(id, roomId, accountId, messageId){
     if(!data){
       return;
     }
-    console.log(data);
     const InfoMessage = `タイトル: ${data.title}\nページ数: ${data.pages}\n作者: ${data.authors ?? '不明'}\nサークル: ${data.circle ?? '不明'}`;
     await sendFile(roomId, `${data.imageUrls[0]}`, 1, accountId, messageId, InfoMessage);
     for (var i = 1; i < data.imageUrls.length; i++) {
@@ -127,7 +125,9 @@ async function moredoujin(id, roomId, accountId, messageId){
 
 async function smdoujin(id, roomId, accountId, messageId){
   try{
+    console.log("スマート同人");
     const comicId = id[1].slice(2);
+    console.log(comicId);
     const data = await momo.smdoujin(comicId);
     if(!data){
       return;
