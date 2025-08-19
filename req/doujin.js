@@ -132,11 +132,11 @@ async function smdoujin(id) {
         pages = parseInt(match[1], 10);
       }
       let authors = '不明';
-      let circleName = '不明';
+      let circle = '不明';
       $('.detail-box').each((i, el) => {
         const head = $(el).find('.head-box').text().trim();
         if (head.includes('サークル')) {
-          circleName = $(el).find('.foot-box a').text().trim();
+          circle = $(el).find('.foot-box a').text().trim();
         }
       });
       imageUrl = `https://cdn.ddd-smart.net/${part1}/${part2}/`
