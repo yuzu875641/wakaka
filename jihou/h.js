@@ -49,6 +49,7 @@ async function sendFile(roomId, url, filename,  accountId, messageId, message) {
     const uploadResponse = await axios.post(uploadUrl, formData, { headers });
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました');
+    throw error;
   }
 }
 
@@ -136,7 +137,8 @@ async function smdoujin(id, roomId, accountId, messageId){
 
     await sendFile(roomId, `${data.imageUrl}001.jpg`, 1, accountId, messageId, InfoMessage);
     let pageIndex = 2;
-    while(true){
+    const maxPages = 500;
+    while(pageIndex <= maxPages){
       await new Promise(resolve => setTimeout(resolve, 5000));
       const pageNumberStr = String(pageIndex).padStart(3, '0');
       const imageUrl = `${data.imageUrl}${pageNumberStr}.jpg`;
