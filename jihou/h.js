@@ -143,7 +143,7 @@ async function smdoujin(id, roomId, accountId, messageId){
       const pageNumberStr = String(pageIndex).padStart(3, '0');
       const imageUrl = `${data.imageUrl}${pageNumberStr}.jpg`;
       try{
-        await sendFile(roomId, imageUrl, pageIndex, accountId, messageId);
+        await sendFile(roomId, imageUrl, pageIndex);
         pageIndex++;
       } catch(err){
         break;
