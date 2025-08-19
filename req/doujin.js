@@ -139,7 +139,7 @@ async function smdoujin(id) {
           circle = $(el).find('.foot-box a').text().trim();
         }
       });
-      imageUrl = `https://cdn.ddd-smart.net/${part1}/${part2}/`
+      const imageUrl = `https://cdn.ddd-smart.net/${part1}/${part2}/`
       return {
         title,
         pages,
