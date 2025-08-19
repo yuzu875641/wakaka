@@ -285,7 +285,8 @@ async function getpagesm(q) {
       $('li').each((i, elem) => {
         if (!$(elem).find('.favorite-comic').length) return;
         const imgUrl = $(elem).find('.list-thumbnail img').attr('src');
-        const title = $(elem).find('.package-list-text h2').text().trim();
+        const title = $(elem).find('.package-list-text h2').text().trim() 
+             || $(elem).find('.package-list-text h3').text().trim();
         results.push({ title: title, image: imgUrl, rule: "sm" });
       });
 
