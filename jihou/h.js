@@ -81,8 +81,11 @@ async function wakamedo(body, message, messageId, roomId, accountId) {
     const djmessage = await cwData.getChatworkmessage(roomId, ddId);
     const ms = djmessage.body;
     const regex = new RegExp(`${roomId}-([a-zA-Z0-9]+)-`);
+    console.log(ms);
     const id = ms.match(regex);
+    console.log(id);
     const rule = id[1].substring(0, 2);
+    console.log(rule);
     if(!id){
       return;
     }
