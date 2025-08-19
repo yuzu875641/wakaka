@@ -400,7 +400,7 @@ async function doujin(roomId, url, accountId, messageId, message, rule) {
     fs.unlinkSync(localFilePath);
   } catch (error) {
     console.error('ファイル送信でエラーが発生しました', error);
-    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\エラー、あらら`, roomId);
+    await messageedit.sendchatwork(`[rp aid=${accountId} to=${roomId}-${messageId}][pname:${accountId}]さん\nエラー、あらら`, roomId);
   }
 }
 
