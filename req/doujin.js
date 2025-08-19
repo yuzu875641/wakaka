@@ -113,7 +113,7 @@ async function nyadoujin(id) {
 
 async function smdoujin(id) {
   try {
-    const [part1, part2] = str.id('&');
+    const [part1, part2] = id.split('&');
     let url = `${sm}/doujinshi3/show-m.php?g=${part1}&dir=${part2}&page=0`;
     const response = await axios.get(url, {timeout: 5000});
     
