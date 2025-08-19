@@ -157,7 +157,7 @@ async function smdoujin(id) {
 async function search(q) {
   try{
    if(!q){
-     let result = await getpagenya(q);
+     let result = await getpagesm(q);
      return result;
    }
   const [momoResults, nyaResults, smResults] = await Promise.all([
